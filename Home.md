@@ -38,6 +38,4 @@ There are some fish scripts in the repository which you probably won't need or u
 
 ***
 
-**A note about getting AI assistance:** If you are going to use AI to modify this flake for you, I highly encourage you to understand the changes its making. AI is a great tool for learning Nix but it's generally discouraged to rely on it. Learn from what its doing, consult the [Nix search](https://search.nixos.org/packages) and don't use AI as a walking clutch.
-
-If it helps to talk to a real person, I am always available to help you with any Nix/NixOS-related questions! (`@amazinaxel` on Discord, or [use this contact form](https://amazinaxel.com/contact))
+Use the pages on the right to navigate this wiki!
