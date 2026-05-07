@@ -1,0 +1,1 @@
+page about the rg35xx-h rice and setup
