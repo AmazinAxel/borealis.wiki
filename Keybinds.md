@@ -6,7 +6,7 @@ I can promise you that once you get the hang of these keybinds, it'll feel natur
 
 Note that the screenshot key is just the print screen key, there's no alias for that. The Super key is equivalent to the Windows key (if you're on a Mac keyboard and want to configure it to be Command, you can change that in the sway config)
 
-#### Opening programs
+### Opening programs
 
 | | |
 | - | - |
@@ -15,25 +15,25 @@ Note that the screenshot key is just the print screen key, there's no alias for 
 | `Super + Q` | Close current window |
 | | |
 
-#### Shell stuff
+### Shell stuff
 
 | | |
 | - | - |
-| `Super + Z` | Bar visibility |
-| `Super + Space` | App launcher |
-| `Super + .` | Emoji picker |
-| `Super + X` | Quick settings |
-| `Super + A` | AI chat |
-| `Super + V` | Clipboard history |
-| `Super + R` | Recording menu |
-| `Super + Shift + S` or power button | Power menu |
+| `Super + Z` | Toggle Bar visibility |
+| `Super + Space` | Toggle app launcher |
+| `Super + .` | Toggle emoji picker |
+| `Super + X` | Toggle quicksettings |
+| `Super + A` | Toggle AI chat |
+| `Super + V` | Toggle clipboard history [(more keybinds)](#clipboard-in-super--v)|
+| `Super + R` | Toggle recording menu [(more keybinds)](#recording-menu-in-super--r) |
+| `Super + Shift + S` or power button | Power menu [(more keybinds)](#power-menu-in-super--shift--s) |
 | `Super + C` | Hide last notification |
 | `Super + Ctrl + D` | Toggle Do Not Disturb (notifications wont appear) |
 | `Super + L` | Toggles focus mode (social media apps like Discord or Slack can't be launched, to be used alongside a Pomodoro timer) |
 | `Super + B` | Toggles the blue light filter, for use in outdoor/light environments |
 | | |
 
-#### Media
+### Media
 
 | | |
 | - | - |
@@ -45,7 +45,7 @@ Note that the screenshot key is just the print screen key, there's no alias for 
 | `Super + <` | Previous playlist (for both mpd and the wallpaper) |
 | | |
 
-#### Sway
+### Sway
 
 | | |
 | - | - |
@@ -60,7 +60,7 @@ Note that the screenshot key is just the print screen key, there's no alias for 
 | `Super + F` | Toggle between floating & tiling window state |
 | | |
 
-#### Clipboard (in `Super + V`)
+### Clipboard (in `Super + V`)
 
 | | |
 | - | - |
