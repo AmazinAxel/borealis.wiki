@@ -4,7 +4,7 @@ If you're used to a tiling WM already, the keybinds are pretty much the defaults
 
 I can promise you that once you get the hang of these keybinds, it'll feel natural and you'll be super fast. My little brother made the switch in just a few days. If he can, you can too.
 
-Note that the screenshot key is just the print screen key, there's no alias for that. **The Super key is equivalent to the Windows key.**
+Note that the screenshot key is just the print screen key, there's no alias for that. The Super key is equivalent to the Windows key (if you're on a Mac keyboard and want to configure it to be Command, you can change that in the sway config)
 
 #### Opening programs
 
