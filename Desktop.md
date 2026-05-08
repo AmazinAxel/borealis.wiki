@@ -13,4 +13,4 @@ This flake is configured with an entirely custom-coded shell, intended for keybo
 
 ***
 
-I highly recommend reading [Usage](https://github.com/AmazinAxel/flake/wiki/Usage) next if you want to see these keybinds.
+I highly recommend reading [Keybinds](https://github.com/AmazinAxel/flake/wiki/Keybinds) next.
