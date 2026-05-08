@@ -1,6 +1,10 @@
 # Keybinds
 
-If you are switching from a non-keyboard oriented way of using a computer, I'll admit that having to learn new keybinds for everything is annoying. But I can promise you that once you get the hang of it, your life will become so much easier and faster. My little brother made the switch in just a few days. If he can, you can too.
+If you are switching from a non-keyboard oriented way of using a computer, I'll admit that having to learn new keybinds for everything is annoying.
+
+If you're used to a tiling WM already, the keybinds are pretty much the defaults (except for the shell stuff and the lack of vim homerow keybinds which I plan to add soon)
+
+I can promise you that once you get the hang of these keybinds, you'll be as quick as a rabbit. My little brother made the switch in just a few days. If he can, you can too.
 
 Note that Super is equivalent to the Windows key.
 
