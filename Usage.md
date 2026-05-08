@@ -9,13 +9,18 @@ I can promise you that once you get the hang of these keybinds, it'll feel natur
 Note that the screenshot key is just the print screen key, there's no alias for that. **The Super key is equivalent to the Windows key.**
 
 #### Opening programs
-| | |
+
+|   |   |
+| - | - |
 | `Super + Enter` | Open foot |
 | `Super + E` | Open Zen browser |
 | `Super + Q` | Close current window |
+|   |   |
 
 #### Shell stuff
 
+|   |   |
+| - | - |
 | `Super + Z` | Bar visibility |
 | `Super + Space` | App launcher |
 | `Super + .` | Emoji picker |
@@ -28,18 +33,24 @@ Note that the screenshot key is just the print screen key, there's no alias for 
 | `Super + Ctrl + D` | Toggle Do Not Disturb (notifications wont appear) |
 | `Super + L` | Toggles focus mode (social media apps like Discord or Slack can't be launched, to be used alongside a Pomodoro timer) |
 | `Super + B` | Toggles the blue light filter, for use in outdoor/light environments |
+|   |   |
 
 #### Media
 
+|   |   |
+| - | - |
 | `Super + S` | Play/pause mpris |
 | `Super + /` | Toggle mpd playing |
 | `Super + Ctrl + .` | Next mpd track |
 | `Super + Ctrl + ,` | Previous track |
 | `Super + >` | Next playlist (for both mpd and the wallpaper) |
 | `Super + <` | Previous playlist (for both mpd and the wallpaper) |
+|   |   |
 
 #### Sway
 
+|   |   |
+| - | - |
 | `Super + Shift + left/right/up/down` | Move window |
 | `Super + left/right/up/down` | Move focus |
 | `Super + Tab` | Switch to previous workspace |
@@ -49,24 +60,34 @@ Note that the screenshot key is just the print screen key, there's no alias for 
 | `Ctrl + Super + Scroll Up/down` | Move window to next/prev workspace |
 | `F11` | Toggle fullscreen |
 | `Super + F` | Toggle between floating & tiling window state |
+|   |   |
 
 #### Clipboard (in `Super + V`)
 
+|   |   |
+| - | - |
 | `Enter` | Select entry |
 | `C` | Copy 2nd most recent entry |
 | `E` | Edit selected image |
 | `W` | Wipe the history |
+|   |   |
 
 ### Recording Menu (in `Super + R`)
 
+|   |   |
+| - | - |
 | `Space` | Start recording |
 | `C` | Clip last 30 seconds |
 | `R` | Toggle microphone |
 | `Q` | Toggle recording quality |
+|   |   |
 
 ### Power Menu (in `Super + Shift + S`)
 
+|   |   |
+| - | - |
 | `L` | Lock screen |
 | `S` | Sleep |
 | `R` | Reboot |
 | `Q` | Shut down |
+|   |   |
