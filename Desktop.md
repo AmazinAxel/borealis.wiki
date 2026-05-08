@@ -2,3 +2,15 @@ This flake is configured with an entirely custom-coded shell, intended for keybo
 
 ## Bar/info area
 
+
+
+
+
+
+
+
+
+
+***
+
+I highly recommend reading [Usage](https://github.com/AmazinAxel/flake/wiki/Usage) next if you want to see these keybinds.

@@ -1,1 +1,70 @@
-Keybinds and more
+# Keybinds
+
+If you are switching from a non-keyboard oriented way of using a computer, I'll admit that having to learn new keybinds for everything is annoying. But I can promise you that once you get the hang of it, your life will become so much easier and faster. My little brother made the switch in just a few days. If he can, you can too.
+
+Note that Super is equivalent to the Windows key.
+
+Also the screenshot key is just the print screen key, there's no alias for that.
+
+#### Opening programs
+
+| `Super + Enter` | Open foot |
+| `Super + E` | Open Zen browser |
+| `Super + Q` | Close current window |
+
+#### Shell stuff
+
+| `Super + Z` | Bar visibility |
+| `Super + Space` | App launcher |
+| `Super + .` | Emoji picker |
+| `Super + X` | Quick settings |
+| `Super + A` | AI chat |
+| `Super + V` | Clipboard history |
+| `Super + R` | Recording menu |
+| `Super + Shift + S` or power button | Power menu |
+| `Super + C` | Hide last notification |
+| `Super + Ctrl + D` | Toggle Do Not Disturb (notifications wont appear) |
+
+#### Media
+
+| Keybind | Action |
+| ------- | ------ |
+| `Super + S` | Play/pause mpris |
+| `Super + /` | Toggle mpd playing |
+| `Super + Ctrl + .` | Next mpd track |
+| `Super + Ctrl + ,` | Previous track |
+| `Super + >` | Next playlist (for both mpd and the wallpaper) |
+| `Super + <` | Previous playlist (for both mpd and the wallpaper) |
+
+#### Sway
+
+| `Super + Shift + left/right/up/down` | Move window |
+| `Super + left/right/up/down` | Move focus |
+| `Super + Tab` | Switch to previous workspace |
+| `Ctrl + Super + right/left` | Next/previous workspace |
+| `Super + mouse scroll up/down` | Next/prev workspace |
+| `Ctrl + Super + Shift + right/left` | Move window to next/prev workspace |
+| `Ctrl + Super + Scroll Up/down` | Move window to next/prev workspace |
+| `F11` | Toggle fullscreen |
+| `Super + F` | Toggle between floating & tiling window state |
+
+#### Clipboard (in `Super + V`)
+
+| `Enter` | Select entry |
+| `C` | Copy 2nd most recent entry |
+| `E` | Edit selected image |
+| `W` | Wipe the history |
+
+### Recording Menu (in `Super + R`)
+
+| `Space` | Start recording |
+| `C` | Clip last 30 seconds |
+| `R` | Toggle microphone |
+| `Q` | Toggle recording quality |
+
+### Power Menu (in `Super + Shift + S`)
+
+| `L` | Lock screen |
+| `S` | Sleep |
+| `R` | Reboot |
+| `Q` | Shut down |

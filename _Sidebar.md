@@ -1,1 +1,1 @@
-This flake is a submission to [Hack Club's Riceathon](https://riceathon.hackclub.com/)!
+This flake is a submission to [Hack Club's Riceathon](https://riceathon.hackclub.com/)
