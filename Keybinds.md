@@ -24,7 +24,7 @@ Note that the screenshot key is just the print screen key, there's no alias for 
 | `Super + .` | Toggle emoji picker |
 | `Super + X` | Toggle quicksettings |
 | `Super + A` | Toggle AI chat |
-| `Super + V` | Toggle clipboard history [(more keybinds)](#clipboard-in-super--v)|
+| `Super + V` | Toggle clipboard history [(more keybinds)](#clipboard-in-super--v) |
 | `Super + R` | Toggle recording menu [(more keybinds)](#recording-menu-in-super--r) |
 | `Super + Shift + S` or power button | Power menu [(more keybinds)](#power-menu-in-super--shift--s) |
 | `Super + C` | Hide last notification |
