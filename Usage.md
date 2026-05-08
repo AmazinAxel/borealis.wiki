@@ -27,6 +27,7 @@ Note that the screenshot key is just the print screen key, there's no alias for 
 | `Super + C` | Hide last notification |
 | `Super + Ctrl + D` | Toggle Do Not Disturb (notifications wont appear) |
 | `Super + L` | Toggles focus mode (social media apps like Discord or Slack can't be launched, to be used alongside a Pomodoro timer) |
+| `Super + B` | Toggles the blue light filter, for use in outdoor/light environments |
 
 #### Media
 
