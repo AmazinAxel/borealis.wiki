@@ -9,7 +9,7 @@ I can promise you that once you get the hang of these keybinds, it'll feel natur
 Note that the screenshot key is just the print screen key, there's no alias for that. **The Super key is equivalent to the Windows key.**
 
 #### Opening programs
-
+| |
 | `Super + Enter` | Open foot |
 | `Super + E` | Open Zen browser |
 | `Super + Q` | Close current window |
@@ -31,8 +31,6 @@ Note that the screenshot key is just the print screen key, there's no alias for 
 
 #### Media
 
-| Keybind | Action |
-| ------- | ------ |
 | `Super + S` | Play/pause mpris |
 | `Super + /` | Toggle mpd playing |
 | `Super + Ctrl + .` | Next mpd track |
