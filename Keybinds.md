@@ -26,9 +26,9 @@ If you are inside an ags widget like the emoji picker, clipboard, recording menu
 | `Super + .` | Toggle emoji picker |
 | `Super + X` | Toggle quicksettings |
 | `Super + A` | Toggle AI chat |
-| `Super + V` | Toggle clipboard history [(more keybinds)](#clipboard-in-super--v) |
-| `Super + R` | Toggle recording menu [(more keybinds)](#recording-menu-in-super--r) |
-| `Super + Shift + S` or power button | Power menu [(more keybinds)](#power-menu-in-super--shift--s) |
+| `Super + V` | Toggle clipboard history [(more keybinds)](#clipboard) |
+| `Super + R` | Toggle recording menu [(more keybinds)](#recording-menu) |
+| `Super + Shift + S` or power button | Power menu [(more keybinds)](#power-menu) |
 | `Super + C` | Hide last notification |
 | `Super + Ctrl + D` | Toggle Do Not Disturb (notifications wont appear) |
 | `Super + L` | Toggles focus mode (social media apps like Discord or Slack can't be launched, to be used alongside a Pomodoro timer) |
@@ -64,7 +64,7 @@ Note that you can use your scrollwheel over the media widget or quicksettings ar
 | `Super + F` | Toggle between floating & tiling window state |
 | | |
 
-### Clipboard (in `Super + V`)
+### Clipboard
 
 | | |
 | - | - |
@@ -74,7 +74,7 @@ Note that you can use your scrollwheel over the media widget or quicksettings ar
 | `W` | Wipe the history |
 | | |
 
-### Recording Menu (in `Super + R`)
+### Recording Menu
 
 | | |
 | - | - |
@@ -84,7 +84,7 @@ Note that you can use your scrollwheel over the media widget or quicksettings ar
 | `Q` | Toggle recording quality |
 | | |
 
-### Power Menu (in `Super + Shift + S`)
+### Power Menu
 
 | | |
 | - | - |
