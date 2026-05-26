@@ -52,7 +52,54 @@ Super+V opens the clipboard history. You can quickly copy the 2nd to last entry 
 
 ## Lockscreen
 
-todo
+When you sleep or lock your computer, you will see a very basic PAM lockscreen. It is written with ags and intentionally does not blur the background for privacy purposes. It is not very secure, so you should aim to use a disk encryption lock instead for most purposes. However, it is effective and fast.
+
+<img alt="image" src="https://github.com/user-attachments/assets/91951e23-c95b-45fa-a962-13126fab3c9a" />
+
+## Notifications
+
+By default, you'll get system sync notifications if you have not synced the computer with the homelab. If you've synced and your downloads folder is large, you'll get prompted to clean out your downloads. Notifications will appear as normal from apps like Discord and Thunderbird and they do have action buttons. Note that there is no clear button, you must use super+C to clear the last notification. 
+
+<img alt="image" src="https://github.com/user-attachments/assets/379e63ff-9551-4f68-8f90-6d437fb5ed9a" />
+
+<img alt="image" src="https://github.com/user-attachments/assets/8a40ffee-1645-4ca9-b1fb-536a943ffade" />
+
+## OSD
+
+The OSD appears quickly when you modify your brightness or volume. It's especially useful for when using the mousewheel/rotary encoder or keyboard controls.
+
+<img alt="image" src="https://github.com/user-attachments/assets/43771136-607e-4807-bac4-623588b7df9f" />
+
+## Power menu
+
+Using super+shift+S opens the power menu. You can't actually click any of these buttons, but instead must use a keycode corresponding to a power action. S = (s)leep, Q = shutdown/(q)uit, R = (r)estart, L = (l)ock. 
+
+<img alt="image" src="https://github.com/user-attachments/assets/d93eccec-483c-4727-9650-dd90e3a8d132" />
+
+## Record menu
+
+Screen recording is super easy, and you can even clip (up to the last 30s) too. Open the menu with super+R and press C to clip the last 30 seconds. Press q to adjust the quality (between medium and ultra) and r to toggle microphone recording. Then press space to start recording, and a recording indicator will appear in the status menu. When you're done, the video will be automatically available in your clipboard and you'll get a notification to view the clip or open the folder where it's stored!
+
+<img alt="image" src="https://github.com/user-attachments/assets/8dbbc0c8-7dac-45ad-89b5-2979435ade61" />
+
+<img alt="image" src="https://github.com/user-attachments/assets/c143adf3-790e-4652-9768-d99913724e04" />
+
+<br>
+<img alt="image" src="https://github.com/user-attachments/assets/5078e5ea-e124-4f88-a4b3-58dfcb15cf03" />
+
+## Workspace view
+
+When you switch workspaces, the workspace view will be shown on the top left briefly before flying out. It gives you a quick, rough view of your workspace placement and active/empty workspaces. It appears on the active monitor and cannot be toggled permanently unlike the status menu. The blue tile is active, while light gray tiles are occupied and dark gray tiles are unoccupied.
+
+<img alt="image" src="https://github.com/user-attachments/assets/04de7925-744b-49f4-ab89-877a6b5b77f8" />
+
+## Emoji picker
+
+Probably the most simple widget of them all, pressing super+. opens the emoji picker which is literally just a Gtk.Entry with emoji entry support. You can either type directly in the widget or click the emoji icon to open up a larger view. Upon entering an emoji, the widget automatically closes and saves the emoji to your clipboard automatically.
+
+<img alt="image" src="https://github.com/user-attachments/assets/a7a8192c-ea29-4a2d-a278-fe84df6b5482" />
+
+That's about it for shell features! As you can see, it's highly keyboard-focused with few mouse options. Try it out!
 
 ## Other useful features
 
@@ -62,7 +109,7 @@ You can also use super+T to toggle focus mode. Use a pomodoro timer in tandem wi
 
 Use super+S to toggle streaming mode, which is meant for when you're streaming on Discord or Twitch and don't want others to see your wifi menu or notifications by accident. This is mostly for privacy purposes. This is denoted by a bell strikethrough icon in the status menu.
 
-<img width="70" height="191" alt="image" src="https://github.com/user-attachments/assets/f4fcd224-8f06-45e9-a0ff-82e21f2b2444" />
+<img alt="image" src="https://github.com/user-attachments/assets/f4fcd224-8f06-45e9-a0ff-82e21f2b2444" />
 
 ***
 
