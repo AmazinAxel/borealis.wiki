@@ -21,17 +21,22 @@ If you are inside an ags widget like the emoji picker, clipboard, recording menu
 
 | | |
 | - | - |
-| `Super + Z` | Toggle Bar visibility |
+| `Super + Z` | Toggle info area |
 | `Super + Space` | Toggle app launcher |
 | `Super + .` | Toggle emoji picker |
-| `Super + X` | Toggle quicksettings |
+| `Super + X` | Close aside status menu widget |
+| `Super + Ctrl + Z` | Toggle quicksettings |
+| `Super + Ctrl + V` | Toggle calendar |
+| `Super + Ctrl + X` | Toggle bluetooth menu |
+| `Super + Ctrl + C` | Toggle wifi menu |
 | `Super + A` | Toggle AI chat |
 | `Super + V` | Toggle clipboard history [(more keybinds)](#clipboard) |
 | `Super + R` | Toggle recording menu [(more keybinds)](#recording-menu) |
 | `Super + Shift + S` or power button | Power menu [(more keybinds)](#power-menu) |
 | `Super + C` | Hide last notification |
-| `Super + Ctrl + D` | Toggle Do Not Disturb (notifications wont appear) |
-| `Super + L` | Toggles focus mode (social media apps like Discord or Slack can't be launched, to be used alongside a Pomodoro timer) |
+| `Super + S` | Toggle streaming mode |
+| `Super + L` | Toggle light/dark theme |
+| `Super + T` | Toggles focus mode (social media apps like Discord or Slack can't be launched, to be used alongside a Pomodoro timer) |
 | `Super + B` | Toggles the blue light filter, for use in outdoor/light environments |
 | | |
 
@@ -41,10 +46,12 @@ Note that you can use your scrollwheel over the media widget or quicksettings ar
 
 | | |
 | - | - |
-| `Super + S` | Play/pause mpris |
+| `Super + Ctrl + S` | Play/pause mpris |
+| `Super + Ctrl + D` | Next mpris track |
+| `Super + Ctrl + A` | Previous mpris track |
 | `Super + /` | Toggle mpd playing |
 | `Super + Ctrl + .` | Next mpd track |
-| `Super + Ctrl + ,` | Previous track |
+| `Super + Ctrl + ,` | Previous mpd track |
 | `Super + >` | Next playlist (for both mpd and the wallpaper) |
 | `Super + <` | Previous playlist (for both mpd and the wallpaper) |
 | | |
