@@ -26,4 +26,4 @@ I highly recommend reading through the `alechomelab/default.nix` file and applyi
 
 ## Secure boot/LUKS encryption
 
-Coming soon!
+Coming soon! (I haven't fully set this up on my devices yet, but I plan to do so soon.)
