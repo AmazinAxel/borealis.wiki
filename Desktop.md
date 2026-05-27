@@ -38,7 +38,7 @@ Super+space opens the launcher. It has a really cool background which takes the 
 
 ## Sidebar Chat
 
-Originally using HCAI, I've switched over to free Groq inference. Unfortunately, Claude Pro does not offer API access at this time so I can't integrate that into the system without using a webview (which I might switch to eventually). You can delete & expand the chat through the buttons on the top. This is mostly useful for quick questions and study help.
+Originally using HCAI (Hack Club's free AI service), I've switched over to Groq inference since it is faster, more reliable, and also free. Unfortunately, Claude Pro does not offer API access at this time so I can't integrate that into the system without using a webview (which I might switch to eventually). You can delete & expand the chat through the buttons on the top. This is mostly useful for quick questions and study help.
 
 <img alt="image" src="https://github.com/user-attachments/assets/144d1095-dd80-4093-8351-221420e9ee54" />
 
@@ -58,7 +58,7 @@ When you sleep or lock your computer, you will see a very basic PAM lockscreen. 
 
 ## Notifications
 
-By default, you'll get system sync notifications if you have not synced the computer with the homelab. If you've synced and your downloads folder is large, you'll get prompted to clean out your downloads. Notifications will appear as normal from apps like Discord and Thunderbird and they do have action buttons. Note that there is no clear button, you must use super+C to clear the last notification. 
+By default, you'll get system sync notifications if you have not synced the computer with the homelab. If you've synced and your downloads folder is large, you'll get prompted to clean out your downloads. Notifications will appear as normal from apps like Discord and Thunderbird and they do have action buttons. Note that there is no 'close notification' button - you must use super+C to clear the last notification. 
 
 <img alt="image" src="https://github.com/user-attachments/assets/379e63ff-9551-4f68-8f90-6d437fb5ed9a" />
 
