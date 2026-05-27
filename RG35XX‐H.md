@@ -4,14 +4,13 @@ The RG35XX-H is a very fascinating piece of technology. It's very affordable and
 
 Here is what it looks like:
 
-[Main UI]
-[games list with the artwork preview]
-[bluetooth devices]
-[pokemon red&blue]
+<img src="https://github.com/user-attachments/assets/f07481cf-4a4a-4a53-b8bd-aa814770fb2a" />
 
-[Balatro/stardew valley]
+<img src="https://github.com/user-attachments/assets/4fab0a13-1bf5-48ab-b7da-691fc08464a7" />
 
-(i havent finished putting these images in yet)
+<img src="https://github.com/user-attachments/assets/c328e7e6-fe5a-4f9a-a77f-474eb17593ce" />
+
+As you can see, i've taken up the opportunity to rice this system as well.
 
 ## Retroarch
 
