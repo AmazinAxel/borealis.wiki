@@ -46,7 +46,7 @@ Originally using HCAI (Hack Club's free AI service), I've switched over to Groq 
 
 ## Clipboard manager
 
-Super+V opens the clipboard history. You can quickly copy the 2nd to last entry here with C, or select an old entry or even edit past screenshot images with E. By default the last 20 clipboard entries are saved.
+Super+V opens the clipboard history. You can quickly copy the 2nd to last entry here with C, or select an old entry or even edit past screenshot images with E. By default the last 20 clipboard entries are saved. If streamer mode is enabled, only the first two clipboard entries are shown for privacy.
 
 <img alt="image" src="https://github.com/user-attachments/assets/31581e32-aae7-4835-8478-efdac1518440" />
 
