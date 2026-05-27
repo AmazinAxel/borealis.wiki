@@ -26,4 +26,4 @@ I already did a writeup about this on my journal site ([which is available here]
 
 > **DISCLAIMER**
 > 
-> The majority of the backend work of this flake contains AI-generated code. Most of it has not been fully vetted or reviewed by myself, and I will admit that it is a little buggy. Unfortunately I don't have enough knowledge of these low-level Linux systems to understand the code very well. If you take a look at the host and see blocks of spaghetti vibecode, now you know why!
+> The majority of the backend work of this host contains AI-generated code. Most of it has not been fully vetted or reviewed by myself, and I will admit that it is a little buggy. Unfortunately I don't have enough knowledge of these low-level Linux systems to understand the code very well. If you take a look at the host and see blocks of spaghetti vibecode, now you know why!
