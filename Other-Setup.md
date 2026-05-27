@@ -1,4 +1,4 @@
-There is some implicit setup for new devices. It is minimal, but necessary for daily driving a system.
+There is some implicit setup for new devices. It is minimal, but mostly necessary for daily driving a system.
 
 ## Pass
 
@@ -12,4 +12,14 @@ Then just run `pass init <your key id from earlier>` and you're done! PassFF wil
 
 ## Homelab
 
-todo
+If you want to set up a homelab exactly like mine, you first need to write an SD image to the Pi. Head over to the Installation tab on the right for instructions.
+
+You'll need to create a Github Personal Access Token (PAT) on your dashboard. You'll be given a code which you can view once, where you must paste it `/home/alec/GithubToken`. The GH repository backup service runs daily. The PAT is required to download private repos.
+
+You will also need to create a USB drive with an ext4 filesystem named `AlecHomelabDrive`. You will need to connect the drive to the Pi using a micro-USB to USB adapter. This is necessary to reduce wear on the SD card - all data is stored here permanently and is removable.
+
+I highly recommend reading through the `alechomelab/default.nix` file and applying the boot configuration options at the bottom. You can do this by mounting the boot partition and modifying the `config.txt` and pasting the comment block in.
+
+## Secure boot/LUKS encryption
+
+Coming soon!
