@@ -4,6 +4,8 @@ This flake has an entirely custom-coded shell built with ags which takes a very 
 
 The first thing you'll notice is that there is no bar or UI when the shell starts. Everything is controlled via keybinds, and by default everything is hidden.
 
+One of the nicest features about this status area is its built-in mpd player. I regularly play background music, and streaming from Spotify unnecessarily uses up a lot of bandwidth. My playlists are synced to the homelab and then sent to my devices so I always have the latest music built into my shell, available for offline use. And the best part is that it's only keyboard-controllable and the mpd volume is controllable separately, so if you're in a call or streaming or playing a game, you can have nice ambient music (without ads!) playing in the background. It's integration with the shell means that whenever you switch your playlist, the wallpaper changes. The windows/widgets pull from this updated background, effectively acting as a system theme that changes upon playlist change. It makes for a highly dynamic and moody experience. 
+
 To open the status area, press control+Z. This will persist on whichever monitor is active, and can have its visibility toggled with the same command.
 
 <img alt="image" src="https://github.com/user-attachments/assets/81bb7af3-3d01-4e8a-9768-becb9dcaf735" />
