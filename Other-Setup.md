@@ -1,5 +1,9 @@
 There is some implicit setup for new devices. It is minimal, but mostly necessary for daily driving a system.
 
+## Hardcoded paths
+
+Yes, there are hardcoded paths referenced by the shell. Some may see this as bad design, but I intentionally reference files from the flake for fast wallpaper reloading and deduplication. **You need to clone this repository to `/home/alec/Projects/flake`.** Otherwise wallpapers will not appear.
+
 ## Pass
 
 I use a GPG `pass` store for my passwords. It's very secure and works great in the browser. To set this up for other devices:
