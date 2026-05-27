@@ -53,10 +53,10 @@ If you've seen the image above with my ESP32 devboard and my Nova SDS011 PM sens
 
 Here in Washington state, we're very prone to wildfires. Our smoke seasons have become predictably bad, resulting in poor air quality throughout the late summer/early fall months. My goal is to understand and document these changes in outdoor air health so we can stay safe during hazard periods.
 
-First, the ESP32 is flashed with a custom firmware which accepts readings from the SDS011. It sends these readings periodically to the homelab through a simple HTTP POST request. The homelab accepts this data and timestamps the data in a sqlite database on the USB drive. When a user visits the webserver, it reads from both the sqlite database (either from the past day or few weeks) and from AirNow.gov through a token stored in the home. You can use this data to know when its safe to go outside and can confirm if your readings are accurate. 
+First, the ESP32 is flashed with a custom firmware which accepts readings from the SDS011. It sends these readings periodically to the homelab through a simple HTTP POST request. The homelab accepts this data and timestamps the data in a sqlite database on the USB drive. When a user visits the webserver, it reads from both the sqlite database (either from the past day or few weeks) and from AirNow.gov through an API key stored on the homelab. You can use this data to know when its safe to go outside and can confirm if your readings are accurate. 
 
-<img width="1920" height="1079" alt="image" src="https://github.com/user-attachments/assets/e3e3cfe8-ef58-4703-b4f6-995887e51def" />
+<img src="https://github.com/user-attachments/assets/e3e3cfe8-ef58-4703-b4f6-995887e51def" />
 
 ## Other services
 
-I have a lofi player that my ~~little~~ brother uses, which is served by a php development webserver. I have a Samba share set up so you can use the attached USB drive as a simple NAS. It has autoconfiguration set up so it is recognized by any file browser. It's also running Avahi so you can connect to it simply through its .local domain.
+I have a lofi player that my ~~little~~ brother uses, which is served by a php development webserver. I have a Samba share set up so you can use the attached USB drive as a simple NAS. It has autoconfiguration set up so it is recognized by any file browser. It's also running Avahi so you can connect to it simply through its .local domain. It really does it all, even while running off a phone charger drawing near-zero power due to its efficiency and low resource consumption.
