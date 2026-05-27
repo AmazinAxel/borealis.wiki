@@ -10,7 +10,7 @@ To open the status area, press control+Z. This will persist on whichever monitor
 
 Now, the cool thing about the status area is that there is actually no buttons! Nothing in the status menu is clickable. However, you may use your scrollwheel on either the mpris/mpd player to adjust `mpd` volume (this persists and is only for `mpd`! Mpris volume control is not possible through this menu). Scrolling over the time/icon area of the status menu will adjust the system volume. This is very convenient for desktops or setups without a rotary encoder/dial who want quick yet precise volume control.
 
-Other than volume control with the mouse, you can also control it through the quicksettings menu. To open this, press control+super+Z. This opens as an *aside stauts widget* which means your screen darkens (you cannot click outside of the widget) and you get automatic keyboard control of the widget. You can use your arrow keys and space/enter to select any options while inside of this menu. The quicksettings menu gives you fast access to volume & brightness controls, as well as a simple audio output sink selector.
+Other than volume control with the mouse, you can also control it through the quicksettings menu. To open this, press control+super+Z. This opens as an *aside status widget* which means your screen darkens (you cannot click outside of the widget) and you get automatic keyboard control of the widget. You can use your arrow keys and space/enter to select any options while inside of this menu. The quicksettings menu gives you fast access to volume & brightness controls, as well as a simple audio output sink selector.
 
 <img alt="image" src="https://github.com/user-attachments/assets/c8345ff6-98a8-4602-bbce-f5c4198a5fb7" />
 
@@ -105,7 +105,7 @@ That's about it for shell features! As you can see, it's highly keyboard-focused
 
 Press super+L to toggle dark/light them globally. This does not change the shell but it'll update GTK apps and Zen to use that theme. You can also use super+B to toggle the blue light filter. These two options work great if you're outside and want to increase readabilty.
 
-You can also use super+T to toggle focus mode. Use a pomodoro timer in tandem with this feature to prevent yourself from opening social media apps like Discord so you can lock in. This is denoted by a flag icon in the status menu.
+You can also use super+T to toggle focus mode. Use a Pomodoro timer in tandem with this feature to prevent yourself from opening social media apps like Discord so you can lock in. This is denoted by a flag icon in the status menu.
 
 Use super+S to toggle streaming mode, which is meant for when you're streaming on Discord or Twitch and don't want others to see your wifi menu or notifications by accident. This is mostly for privacy purposes. This is denoted by a bell strikethrough icon in the status menu.
 
