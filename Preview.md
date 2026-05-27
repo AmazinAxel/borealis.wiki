@@ -1,4 +1,4 @@
-I've taken some screenshots and a video so you can get a feel of the system/rice. If you want to install this for yourself, refer to the Installation tab on the right sidebar.
+I've taken some screenshots and a video so you can get a feel of the system/rice. If you want to install this for yourself, check out the Installation tab on the right sidebar.
 
 <img src="https://github.com/user-attachments/assets/c3d39ea8-a4ba-4f8d-a1c6-088e1dbfacb4" />
 
@@ -8,6 +8,6 @@ I've taken some screenshots and a video so you can get a feel of the system/rice
 
 *AI sidebar chat, Helix + Skript config, brightness OSD, Bluetooth menu, multi-button notification, record menu, clipboard, workspace view*
 
-
+https://github.com/user-attachments/assets/7e2e335b-f311-4757-97c1-21d4dc2f6a16
 
 *Almost everything the shell offers!*
