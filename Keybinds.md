@@ -30,10 +30,12 @@ If you are inside an ags widget like the emoji picker, clipboard, recording menu
 | `Super + Ctrl + X` | Toggle bluetooth menu |
 | `Super + Ctrl + C` | Toggle wifi menu |
 | `Super + A` | Toggle AI chat |
+| `Super + G` | Toggle AI chat size |
 | `Super + V` | Toggle clipboard history [(more keybinds)](#clipboard) |
 | `Super + R` | Toggle recording menu [(more keybinds)](#recording-menu) |
 | `Super + Shift + S` or power button | Power menu [(more keybinds)](#power-menu) |
 | `Super + C` | Hide last notification |
+| `Super + N` | Use first action of the last notification |
 | `Super + S` | Toggle streaming mode |
 | `Super + L` | Toggle light/dark theme |
 | `Super + T` | Toggles focus mode (social media apps like Discord or Slack can't be launched, to be used alongside a Pomodoro timer) |
