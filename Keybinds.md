@@ -29,8 +29,8 @@ If you are inside an ags widget like the emoji picker, clipboard, recording menu
 | `Super + Ctrl + V`                  | Toggle calendar                                                                                                       |
 | `Super + Ctrl + X`                  | Toggle bluetooth menu                                                                                                 |
 | `Super + Ctrl + C`                  | Toggle wifi menu                                                                                                      |
-| `Super + K`                         | Hide sidebar & free its memory                                                                                        |
-| `Super + G`                         | Toggle sidebar width (small/large)                                                                                    |
+| `Super + K`                         | Hide sideview & free its memory                                                                                        |
+| `Super + G`                         | Toggle sideview width (small/large)                                                                                    |
 | `Super + V`                         | Toggle clipboard history [(more keybinds)](#clipboard)                                                                |
 | `Super + R`                         | Toggle recording menu [(more keybinds)](#recording-menu)                                                              |
 | `Super + Shift + S` or power button | Power menu [(more keybinds)](#power-menu)                                                                             |
@@ -73,17 +73,17 @@ Note that you can use your scrollwheel over the media widget or quicksettings ar
 | `Super + F`                          | Toggle between floating & tiling window state |
 |                                      |                                               |
 
-### Sidebar
+### Sideview
 
-The sidebar is a persistent window that hosts multiple webkit pages.
+The sideview is a persistent window that hosts multiple webkit pages.
 
 |                    |                                                                                                                                                           |
 | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `Super + Ctrl + Q` | Show plan website (hardcoded to my own [planning site](https://github.com/amazinaxel/plan), please change it to whatever you use like Trello or Milanote) |
 | `Super + Ctrl + W` | Show AI website (I have it configured to Claude, if you don't pay for it you can change it to ChatGPT)                                                    |
 | `Super + Ctrl + E` | Shows a configured website (right now it's set to a Skript documentation site, change it to whatever you want!)                                           |
-| `Super + G`        | Toggles sidebar width                                                                                                                                     |
-| `Super + K`        | Destroy all of the sidebar webviews to free memory (basically a hard reset)                                                                               |
+| `Super + G`        | Toggles sideview width                                                                                                                                     |
+| `Super + K`        | Destroy all of the sideview webviews to free memory (basically a hard reset)                                                                               |
 |                    |                                                                                                                                                           |
 
 ### Clipboard
