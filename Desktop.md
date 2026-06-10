@@ -38,9 +38,11 @@ Super+space opens the launcher. It has a really cool background which takes the 
 
 <img alt="image" src="https://github.com/user-attachments/assets/f331cab6-743e-4ae9-8bdc-c42ea1825fcf" />
 
-## Sidebar Chat
+## Sidebar Chat (no longer included in new versions of the shell)
 
-Originally using HCAI (Hack Club's free AI service), I've switched over to Groq inference since it is faster, more reliable, and also free. Unfortunately, Claude Pro does not offer API access at this time so I can't integrate that into the system without using a webview (which I might switch to eventually). You can delete & expand the chat through the buttons on the top. This is mostly useful for quick questions and study help.
+This feature has been removed in place of the new sideview service integrating Claude or your favorite web-based AI service.
+
+~~Originally using HCAI (Hack Club's free AI service), I've switched over to Groq inference since it is faster, more reliable, and also free. Unfortunately, Claude Pro does not offer API access at this time so I can't integrate that into the system without using a webview (which I might switch to eventually). You can delete & expand the chat through the buttons on the top. This is mostly useful for quick questions and study help.~~
 
 <img alt="image" src="https://github.com/user-attachments/assets/144d1095-dd80-4093-8351-221420e9ee54" />
 
@@ -78,9 +80,9 @@ Using super+shift+S opens the power menu. You can't actually click any of these 
 
 <img alt="image" src="https://github.com/user-attachments/assets/d93eccec-483c-4727-9650-dd90e3a8d132" />
 
-## Sidebar 
+## Sideview
 
-The sidebar window is a built in webkit-powered webview that allows you to quickly access commonly used websites like an AI chat (Claude) or a planning app or documentation sites. This enables you to not have to keep a browser open for these tasks, and it'll persist on the side throughout workspaces. It's width is adjustable and webviews are cached so that you can reopen them quickly. If you need additional memory, you can destroy them and they won't load until accessed.
+The sideview window is a built in webkit-powered webview that allows you to quickly access commonly used websites like an AI chat (Claude) or a planning app or documentation sites. This enables you to not have to keep a browser open for these tasks, and it'll persist on the side throughout workspaces. It's width is adjustable and webviews are cached so that you can reopen them quickly. If you need additional memory, you can destroy them and they won't load until accessed.
 
 <img alt="image" src="https://github.com/user-attachments/assets/e7e3371f-720c-47ae-a55b-92d1ae3b674b" />
 
