@@ -78,6 +78,15 @@ Using super+shift+S opens the power menu. You can't actually click any of these 
 
 <img alt="image" src="https://github.com/user-attachments/assets/d93eccec-483c-4727-9650-dd90e3a8d132" />
 
+## Sidebar 
+
+The sidebar window is a built in webkit-powered webview that allows you to quickly access commonly used websites like an AI chat (Claude) or a planning app or documentation sites. This enables you to not have to keep a browser open for these tasks, and it'll persist on the side throughout workspaces. It's width is adjustable and webviews are cached so that you can reopen them quickly. If you need additional memory, you can destroy them and they won't load until accessed.
+
+<img alt="image" src="https://github.com/user-attachments/assets/e7e3371f-720c-47ae-a55b-92d1ae3b674b" />
+
+<img alt="image" src="https://github.com/user-attachments/assets/34b2414e-ebc9-4357-b208-946e0bc9fbdf" />
+
+
 ## Record menu
 
 Screen recording is super easy, and you can even clip (up to the last 30s) too. Open the menu with super+R and press C to clip the last 30 seconds. Press q to adjust the quality (between medium and ultra) and r to toggle microphone recording. Then press space to start recording, and a recording indicator will appear in the status menu. When you're done, the video will be automatically available in your clipboard and you'll get a notification to view the clip or open the folder where it's stored!
