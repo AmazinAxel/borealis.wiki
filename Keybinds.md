@@ -77,8 +77,6 @@ Note that you can use your scrollwheel over the media widget or quicksettings ar
 
 The sidebar is a persistent window that hosts multiple webkit pages.
 
-TODO add o desktop.nix
-
 |                    |                                                                                                                                                           |
 | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `Super + Ctrl + Q` | Show plan website (hardcoded to my own [planning site](https://github.com/amazinaxel/plan), please change it to whatever you use like Trello or Milanote) |
