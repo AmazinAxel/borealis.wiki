@@ -10,95 +10,110 @@ If you are inside an ags widget like the emoji picker, clipboard, recording menu
 
 ### Opening programs
 
-| | |
-| - | - |
-| `Super + Enter` | Open foot |
-| `Super + E` | Open Zen browser |
-| `Super + Q` | Close current window |
-| | |
+|                 |                      |
+| --------------- | -------------------- |
+| `Super + Enter` | Open foot            |
+| `Super + E`     | Open Zen browser     |
+| `Super + Q`     | Close current window |
+|                 |                      |
 
 ### Shell stuff
 
-| | |
-| - | - |
-| `Super + Z` | Toggle info area |
-| `Super + Space` | Toggle app launcher |
-| `Super + .` | Toggle emoji picker |
-| `Super + X` | Close aside status menu widget |
-| `Super + Ctrl + Z` | Toggle quicksettings |
-| `Super + Ctrl + V` | Toggle calendar |
-| `Super + Ctrl + X` | Toggle bluetooth menu |
-| `Super + Ctrl + C` | Toggle wifi menu |
-| `Super + A` | Toggle AI chat |
-| `Super + G` | Toggle AI chat size |
-| `Super + V` | Toggle clipboard history [(more keybinds)](#clipboard) |
-| `Super + R` | Toggle recording menu [(more keybinds)](#recording-menu) |
-| `Super + Shift + S` or power button | Power menu [(more keybinds)](#power-menu) |
-| `Super + C` | Hide last notification |
-| `Super + N` | Use first action of the last notification |
-| `Super + S` | Toggle streaming mode |
-| `Super + L` | Toggle light/dark theme |
-| `Super + T` | Toggles focus mode (social media apps like Discord or Slack can't be launched, to be used alongside a Pomodoro timer) |
-| `Super + B` | Toggles the blue light filter, for use in outdoor/light environments |
-| | |
+|                                     |                                                                                                                       |
+| ----------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `Super + Z`                         | Toggle info area                                                                                                      |
+| `Super + Space`                     | Toggle app launcher                                                                                                   |
+| `Super + .`                         | Toggle emoji picker                                                                                                   |
+| `Super + X`                         | Close aside status menu widget                                                                                        |
+| `Super + Ctrl + Z`                  | Toggle quicksettings                                                                                                  |
+| `Super + Ctrl + V`                  | Toggle calendar                                                                                                       |
+| `Super + Ctrl + X`                  | Toggle bluetooth menu                                                                                                 |
+| `Super + Ctrl + C`                  | Toggle wifi menu                                                                                                      |
+| `Super + K`                         | Hide sidebar & free its memory                                                                                        |
+| `Super + G`                         | Toggle sidebar width (small/large)                                                                                    |
+| `Super + V`                         | Toggle clipboard history [(more keybinds)](#clipboard)                                                                |
+| `Super + R`                         | Toggle recording menu [(more keybinds)](#recording-menu)                                                              |
+| `Super + Shift + S` or power button | Power menu [(more keybinds)](#power-menu)                                                                             |
+| `Super + C`                         | Hide last notification                                                                                                |
+| `Super + N`                         | Activate first action of the oldest notification                                                                      |
+| `Super + S`                         | Toggle streaming mode                                                                                                 |
+| `Super + L`                         | Toggle light/dark theme                                                                                               |
+| `Super + T`                         | Toggles focus mode (social media apps like Discord or Slack can't be launched, to be used alongside a Pomodoro timer) |
+| `Super + B`                         | Toggles the blue light filter, for use in outdoor/light environments                                                  |
+|                                     |                                                                                                                       |
 
 Note that you can use your scrollwheel over the media widget or quicksettings area to adjust the mpd or system volume. This is usually faster than just using your vol up or down keys. A keyboard potentiometer knob is also much quicker and more precise - I recommend using one!
 
 ### Media
 
-| | |
-| - | - |
-| `Super + Ctrl + S` | Play/pause mpris |
-| `Super + Ctrl + D` | Next mpris track |
-| `Super + Ctrl + A` | Previous mpris track |
-| `Super + /` | Toggle mpd playing |
-| `Super + Ctrl + .` | Next mpd track |
-| `Super + Ctrl + ,` | Previous mpd track |
-| `Super + >` | Next playlist (for both mpd and the wallpaper) |
-| `Super + <` | Previous playlist (for both mpd and the wallpaper) |
-| | |
+|                    |                                                    |
+| ------------------ | -------------------------------------------------- |
+| `Super + Ctrl + S` | Play/pause mpris                                   |
+| `Super + Ctrl + D` | Next mpris track                                   |
+| `Super + Ctrl + A` | Previous mpris track                               |
+| `Super + /`        | Toggle mpd playing                                 |
+| `Super + Ctrl + .` | Next mpd track                                     |
+| `Super + Ctrl + ,` | Previous mpd track                                 |
+| `Super + >`        | Next playlist (for both mpd and the wallpaper)     |
+| `Super + <`        | Previous playlist (for both mpd and the wallpaper) |
+|                    |                                                    |
 
 ### Sway
 
-| | |
-| - | - |
-| `Super + Shift + left/right/up/down` | Move window |
-| `Super + left/right/up/down` | Move focus |
-| `Super + Tab` | Switch to previous workspace |
-| `Ctrl + Super + right/left` | Next/previous workspace |
-| `Super + mouse scroll up/down` | Next/prev workspace |
-| `Ctrl + Super + Shift + right/left` | Move window to next/prev workspace |
-| `Ctrl + Super + Scroll Up/down` | Move window to next/prev workspace |
-| `F11` | Toggle fullscreen |
-| `Super + F` | Toggle between floating & tiling window state |
-| | |
+|                                      |                                               |
+| ------------------------------------ | --------------------------------------------- |
+| `Super + Shift + left/right/up/down` | Move window                                   |
+| `Super + left/right/up/down`         | Move focus                                    |
+| `Super + Tab`                        | Switch to previous workspace                  |
+| `Ctrl + Super + right/left`          | Next/previous workspace                       |
+| `Super + mouse scroll up/down`       | Next/prev workspace                           |
+| `Ctrl + Super + Shift + right/left`  | Move window to next/prev workspace            |
+| `Ctrl + Super + Scroll Up/down`      | Move window to next/prev workspace            |
+| `F11`                                | Toggle fullscreen                             |
+| `Super + F`                          | Toggle between floating & tiling window state |
+|                                      |                                               |
+
+### Sidebar
+
+The sidebar is a persistent window that hosts multiple webkit pages.
+
+TODO add o desktop.nix
+
+|                    |                                                                                                                                                           |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Super + Ctrl + Q` | Show plan website (hardcoded to my own [planning site](https://github.com/amazinaxel/plan), please change it to whatever you use like Trello or Milanote) |
+| `Super + Ctrl + W` | Show AI website (I have it configured to Claude, if you don't pay for it you can change it to ChatGPT)                                                    |
+| `Super + Ctrl + E` | Shows a configured website (right now it's set to a Skript documentation site, change it to whatever you want!)                                           |
+| `Super + G`        | Toggles sidebar width                                                                                                                                     |
+| `Super + K`        | Destroy all of the sidebar webviews to free memory (basically a hard reset)                                                                               |
+|                    |                                                                                                                                                           |
 
 ### Clipboard
 
-| | |
-| - | - |
-| `Enter` | Select entry |
-| `C` | Copy 2nd most recent entry |
-| `E` | Edit selected image |
-| `W` | Wipe the history |
-| | |
+|         |                            |
+| ------- | -------------------------- |
+| `Enter` | Select entry               |
+| `C`     | Copy 2nd most recent entry |
+| `E`     | Edit selected image        |
+| `W`     | Wipe the history           |
+|         |                            |
 
 ### Recording Menu
 
-| | |
-| - | - |
-| `Space` | Start recording |
-| `C` | Clip last 30 seconds |
-| `R` | Toggle microphone |
-| `Q` | Toggle recording quality |
-| | |
+|         |                          |
+| ------- | ------------------------ |
+| `Space` | Start recording          |
+| `C`     | Clip last 30 seconds     |
+| `R`     | Toggle microphone        |
+| `Q`     | Toggle recording quality |
+|         |                          |
 
 ### Power Menu
 
-| | |
-| - | - |
+|     |             |
+| --- | ----------- |
 | `L` | Lock screen |
-| `S` | Sleep |
-| `R` | Reboot |
-| `Q` | Shut down |
-| | |
+| `S` | Sleep       |
+| `R` | Reboot      |
+| `Q` | Shut down   |
+|     |             |
