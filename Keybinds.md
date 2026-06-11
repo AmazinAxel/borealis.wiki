@@ -75,15 +75,16 @@ Note that you can use your scrollwheel over the media widget or quicksettings ar
 
 The sideview is a persistent window that hosts multiple webkit pages.
 
-|                    |                                                                                                                                                           |
-| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Super + Ctrl + Q` | Show plan website (hardcoded to my own [planning site](https://github.com/amazinaxel/plan), please change it to whatever you use like Trello or Milanote) |
-| `Super + Ctrl + W` | Show AI website (I have it configured to Claude, if you don't pay for it you can change it to ChatGPT)                                                    |
-| `Super + Ctrl + E` | Shows a configured website (right now it's set to a Skript documentation site, change it to whatever you want!)                                           |
-| `Super + G`        | Toggles sideview width                                                                                                                                    |
-| `Super + A`        | Hide the sideview                                                                                                                                         |
-| `Super + K`        | Destroy all of the sideview webviews to free memory (basically a hard reset)                                                                              |
-|                    |                                                                                                                                                           |
+|                      |                                                                                                                                                           |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Super + Ctrl + Q`   | Show plan website (hardcoded to my own [planning site](https://github.com/amazinaxel/plan), please change it to whatever you use like Trello or Milanote) |
+| `Super + Ctrl + W`   | Show AI website (I have it configured to Claude, if you don't pay for it you can change it to ChatGPT)                                                    |
+| `Super + Ctrl + E`   | Shows a configured website (right now it's set to a Skript documentation site, change it to whatever you want!)                                           |
+| `Super + G`          | Toggles sideview width                                                                                                                                    |
+| `Super + A`          | Toggle focus on the sideview                                                                                                                              |
+| `Super + Ctrl + Tab` | Hide the sideview                                                                                                                                         |
+| `Super + K`          | Destroy all of the sideview webviews to free memory (basically a hard reset)                                                                              |
+|                      |                                                                                                                                                           |
 
 ### Clipboard
 
