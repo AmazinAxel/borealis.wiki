@@ -29,6 +29,7 @@ If you are inside an ags widget like the emoji picker, clipboard, recording menu
 | `Super + Ctrl + V`                  | Toggle calendar                                                                                                       |
 | `Super + Ctrl + X`                  | Toggle bluetooth menu                                                                                                 |
 | `Super + Ctrl + C`                  | Toggle wifi menu                                                                                                      |
+| `Super + P`                         | Toggle password menu (needs auth)                                                                                     |
 | `Super + V`                         | Toggle clipboard history [(more keybinds)](#clipboard)                                                                |
 | `Super + R`                         | Toggle recording menu [(more keybinds)](#recording-menu)                                                              |
 | `Super + Shift + S` or power button | Power menu [(more keybinds)](#power-menu)                                                                             |
