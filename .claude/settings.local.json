@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(grep -n *)",
+      "Bash(git add *)",
+      "Bash(git rebase *)"
+    ]
+  }
+}
