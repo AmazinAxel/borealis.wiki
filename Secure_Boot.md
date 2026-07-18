@@ -33,6 +33,15 @@ environment.persistence."/persist".directories = [
 ];
 ```
 
+if not booted into a generation with /var/lib/sbctl use the following to bind mount it manually to be able to rebuild:
+
+```
+sudo mkdir -p /persist/var/lib/sbctl /var/lib/sbctl
+sudo mount --bind /persist/var/lib/sbctl /var/lib/sbctl
+sudo nix-shell -p sbctl --run 'sbctl create-keys'
+nx-switch
+```
+
 Have `sbctl` available for the key steps below — either add it to `systemPackages`, or just use
 `nix-shell -p sbctl` ad hoc (shown inline below).
 
