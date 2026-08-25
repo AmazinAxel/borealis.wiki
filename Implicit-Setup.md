@@ -24,6 +24,25 @@ You will also need to create a USB drive with an ext4 filesystem named `AlecHome
 
 I highly recommend reading through the `alechomelab/default.nix` file and applying the boot configuration options at the bottom. You can do this by mounting the boot partition and modifying the `config.txt` and pasting the comment block in.
 
-## Secure boot/LUKS encryption
+You need to copy the files and set their permissions properly:
 
-Coming soon! (I haven't fully set this up on my devices yet, but I plan to do so soon.)
+```
+
+mkpasswd -m yescrypt | sudo tee /run/media/alec/NIXOS_SD/passwords/alec
+sudo chown 0:0 /run/media/alec/NIXOS_SD/passwords/alec
+sudo chmod 600 /run/media/alec/NIXOS_SD/passwords/alec
+
+# add Airnow token and other keys!
+sudo cp -a <old>/etc/homelab /run/media/alec/NIXOS_SD/etc/
+sudo cp -a <old>/home/alec/GithubToken /run/media/alec/NIXOS_SD/home/alec/
+sudo chown -R 1000:100 /run/media/alec/NIXOS_SD/home/alec
+
+sudo chown -R 0:0 /run/media/alec/NIXOS_SD/nix
+sudo chown 0:30000 /run/media/alec/NIXOS_SD/nix/store
+sudo chmod 1775 /run/media/alec/NIXOS_SD/nix/store
+sudo chown -R 1000:100 /run/media/alec/NIXOS_SD/home/alec
+sync
+
+# AFTER ITS ONLINE, SSH INTO IT:
+sudo smbpasswd -a alec
+```
