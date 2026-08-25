@@ -46,3 +46,6 @@ sync
 # AFTER ITS ONLINE, SSH INTO IT:
 sudo smbpasswd -a alec
 ```
+
+<img width="1143" height="412" alt="image" src="https://github.com/user-attachments/assets/a719570c-8f04-4ec2-8160-4dd9f98fcb19" />
+
