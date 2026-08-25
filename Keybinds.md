@@ -1,6 +1,6 @@
 If you are switching from a non-keyboard oriented way of using a computer, I'll admit that having to learn new keybinds for everything is annoying.
 
-If you're used to a tiling WM already, the keybinds are pretty much the defaults (except for the shell stuff and the lack of vim homerow keybinds which I plan to add soon when I switch to neovim)
+If you're used to a tiling WM already, the keybinds are pretty much the defaults (except for the shell stuff). Vim homerow keybinds are available alongside the arrow keys for moving focus and windows.
 
 I can promise you that once you get the hang of these keybinds, it'll feel natural and you'll be super fast. My ~~baby~~ lil brother made the switch in just a few days!
 
@@ -10,12 +10,15 @@ If you are inside an ags widget like the emoji picker, clipboard, recording menu
 
 ### Opening programs
 
-|                 |                      |
-| --------------- | -------------------- |
-| `Super + Enter` | Open foot            |
-| `Super + E`     | Open Zen browser     |
-| `Super + Q`     | Close current window |
-|                 |                      |
+|                     |                          |
+| ------------------- | ------------------------ |
+| `Super + Enter`     | Open foot                |
+| `Super + E`         | Open Zen browser         |
+| `Super + Shift + E` | Open lightbrowse         |
+| `Super + N`         | Open Nemo (file manager) |
+| `Super + Shift + N` | Open Nemo as root        |
+| `Super + Q`         | Close current window     |
+|                     |                          |
 
 ### Shell stuff
 
@@ -30,13 +33,14 @@ If you are inside an ags widget like the emoji picker, clipboard, recording menu
 | `Super + Ctrl + X`                  | Toggle bluetooth menu                                                                                                 |
 | `Super + Ctrl + C`                  | Toggle wifi menu                                                                                                      |
 | `Super + P`                         | Toggle password menu (needs auth)                                                                                     |
+| `Super + Ctrl + P`                  | Save a new password                                                                                                   |
 | `Super + V`                         | Toggle clipboard history [(more keybinds)](#clipboard)                                                                |
 | `Super + R`                         | Toggle recording menu [(more keybinds)](#recording-menu)                                                              |
 | `Super + Shift + S` or power button | Power menu [(more keybinds)](#power-menu)                                                                             |
 | `Super + C`                         | Hide last notification                                                                                                |
-| `Super + N`                         | Activate first action of the oldest notification                                                                      |
+| `Super + M`                         | Activate first action of the oldest notification                                                                      |
 | `Super + S`                         | Toggle streaming mode                                                                                                 |
-| `Super + L`                         | Toggle light/dark theme                                                                                               |
+| `Super + O`                         | Toggle light/dark theme                                                                                               |
 | `Super + T`                         | Toggles focus mode (social media apps like Discord or Slack can't be launched, to be used alongside a Pomodoro timer) |
 | `Super + B`                         | Toggles the blue light filter, for use in outdoor/light environments                                                  |
 |                                     |                                                                                                                       |
@@ -59,18 +63,21 @@ Note that you can use your scrollwheel over the media widget or quicksettings ar
 
 ### Sway
 
-|                                      |                                               |
-| ------------------------------------ | --------------------------------------------- |
-| `Super + Shift + left/right/up/down` | Move window                                   |
-| `Super + left/right/up/down`         | Move focus                                    |
-| `Super + Tab`                        | Switch to previous workspace                  |
-| `Ctrl + Super + right/left`          | Next/previous workspace                       |
-| `Super + mouse scroll up/down`       | Next/prev workspace                           |
-| `Ctrl + Super + Shift + right/left`  | Move window to next/prev workspace            |
-| `Ctrl + Super + Scroll Up/down`      | Move window to next/prev workspace            |
-| `F11`                                | Toggle fullscreen                             |
-| `Super + F`                          | Toggle between floating & tiling window state |
-|                                      |                                               |
+|                                              |                                               |
+| -------------------------------------------- | --------------------------------------------- |
+| `Super + Shift + left/h/right/j/up/k/down/l` | Move window                                   |
+| `Super + left/h/right/j/up/k/down/l`         | Move focus                                    |
+| `Super + Tab`                                | Switch to previous workspace                  |
+| `Ctrl + Super + right/l/left/h`              | Next/previous workspace                       |
+| `Super + mouse scroll up/down`               | Next/prev workspace                           |
+| `Ctrl + Super + Shift + right/l/left/h`      | Move window to next/prev workspace            |
+| `Ctrl + Super + Scroll Up/down`              | Move window to next/prev workspace            |
+| `Super + -`                                  | Move window to the scratchpad                 |
+| `Super + =`                                  | Show the next scratchpad window               |
+| `F11`                                        | Toggle fullscreen                             |
+| `Super + F`                                  | Toggle between floating & tiling window state |
+| `Print`                                      | Screenshot                                    |
+|                                              |                                               |
 
 ### Sideview
 
@@ -84,18 +91,29 @@ The sideview is a persistent window that hosts multiple webkit pages.
 | `Super + G`          | Toggles sideview width                                                                                                                                    |
 | `Super + A`          | Toggle focus on the sideview                                                                                                                              |
 | `Super + Ctrl + Tab` | Hide the sideview                                                                                                                                         |
-| `Super + K`          | Destroy all of the sideview webviews to free memory (basically a hard reset)                                                                              |
+| `Super + Ctrl + R`   | Destroy all of the sideview webviews to free memory (basically a hard reset)                                                                              |
 |                      |                                                                                                                                                           |
 
 ### Clipboard
 
-|         |                            |
-| ------- | -------------------------- |
-| `Enter` | Select entry               |
-| `C`     | Copy 2nd most recent entry |
-| `E`     | Edit selected image        |
-| `W`     | Wipe the history           |
-|         |                            |
+|         |                                                             |
+| ------- | ----------------------------------------------------------- |
+| `Enter` | Select entry                                                |
+| `C`     | Copy 2nd most recent entry                                  |
+| `E`     | Edit selected image with swappy (images only)               |
+| `G`     | Open the selected file in gthumb                            |
+| `S`     | Show the selected file in Nemo                              |
+| `M`     | Compress the selected video [(more keybinds)](#compression) |
+| `W`     | Wipe the history                                            |
+|         |                                                             |
+
+### Compression
+
+|         |                    |
+| ------- | ------------------ |
+| `Tab`   | Change target size |
+| `Enter` | Start compressing  |
+|         |                    |
 
 ### Recording Menu
 
@@ -113,6 +131,7 @@ The sideview is a persistent window that hosts multiple webkit pages.
 | --- | ----------- |
 | `L` | Lock screen |
 | `S` | Sleep       |
+| `H` | Hibernate   |
 | `R` | Reboot      |
 | `Q` | Shut down   |
 |     |             |

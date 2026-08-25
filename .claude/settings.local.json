@@ -3,7 +3,10 @@
     "allow": [
       "Bash(grep -n *)",
       "Bash(git add *)",
-      "Bash(git rebase *)"
+      "Bash(git rebase *)",
+      "Bash(find /home/alec/Projects/flake -type f -name \"*config*\" | head -20)",
+      "Read(//home/alec/Projects/flake/**)",
+      "Bash(grep -E \"case|key|[0-9]{2,}\")"
     ]
   }
 }
