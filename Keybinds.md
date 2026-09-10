@@ -1,6 +1,6 @@
 If you are switching from a non-keyboard oriented way of using a computer, I'll admit that having to learn new keybinds for everything is annoying.
 
-If you're used to a tiling WM already, the keybinds are pretty much the defaults (except for the shell stuff). Vim homerow keybinds are available alongside the arrow keys for moving focus and windows.
+If you're used to a tiling WM already, the keybinds are pretty much the defaults (except for the shell stuff). Vim homerow keybinds are available alongside the arrow keys for moving focus and windows
 
 I can promise you that once you get the hang of these keybinds, it'll feel natural and you'll be super fast. My ~~baby~~ lil brother made the switch in just a few days!
 
@@ -63,21 +63,21 @@ Note that you can use your scrollwheel over the media widget or quicksettings ar
 
 ### Sway
 
-|                                              |                                               |
-| -------------------------------------------- | --------------------------------------------- |
-| `Super + Shift + left/h/right/j/up/k/down/l` | Move window                                   |
-| `Super + left/h/right/j/up/k/down/l`         | Move focus                                    |
-| `Super + Tab`                                | Switch to previous workspace                  |
-| `Ctrl + Super + right/l/left/h`              | Next/previous workspace                       |
-| `Super + mouse scroll up/down`               | Next/prev workspace                           |
-| `Ctrl + Super + Shift + right/l/left/h`      | Move window to next/prev workspace            |
-| `Ctrl + Super + Scroll Up/down`              | Move window to next/prev workspace            |
-| `Super + -`                                  | Move window to the scratchpad                 |
-| `Super + =`                                  | Show the next scratchpad window               |
-| `F11`                                        | Toggle fullscreen                             |
-| `Super + F`                                  | Toggle between floating & tiling window state |
-| `Print`                                      | Screenshot                                    |
-|                                              |                                               |
+|                                      |                                               |
+| ------------------------------------ | --------------------------------------------- |
+| `Super + Shift + left/right/up/down` | Move window                                   |
+| `Super + left/right/up/down`         | Move focus                                    |
+| `Super + Tab`                        | Switch to previous workspace                  |
+| `Ctrl + Super + right/left`          | Next/previous workspace                       |
+| `Super + mouse scroll up/down`       | Next/prev workspace                           |
+| `Ctrl + Super + Shift + right/left`  | Move window to next/prev workspace            |
+| `Ctrl + Super + Scroll Up/down`      | Move window to next/prev workspace            |
+| `Super + -`                          | Move window to the scratchpad                 |
+| `Super + =`                          | Show the next scratchpad window               |
+| `F11`                                | Toggle fullscreen                             |
+| `Super + F`                          | Toggle between floating & tiling window state |
+| `Print`                              | Screenshot                                    |
+|                                      |                                               |
 
 ### Sideview
 
@@ -102,7 +102,7 @@ The sideview is a persistent window that hosts multiple webkit pages.
 | `C`     | Copy 2nd most recent entry                                  |
 | `E`     | Edit selected image with swappy (images only)               |
 | `G`     | Open the selected file in gthumb                            |
-| `S`     | Show the selected file in Nemo                              |
+| `N`     | Show the selected file in Nemo                              |
 | `M`     | Compress the selected video [(more keybinds)](#compression) |
 | `W`     | Wipe the history                                            |
 |         |                                                             |
