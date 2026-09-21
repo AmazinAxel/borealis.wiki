@@ -338,12 +338,6 @@ If that looks right, the encryption worked and nothing was lost.
 
 ## Step 5 — Update the NixOS config
 
-Keep `/mnt` mounted and add the ESP:
-
-```bash
-mount /dev/nvme0n1p1 /mnt/boot
-```
-
 Edit `/mnt/home/alec/Projects/flake/hosts/alecslaptop/hardware-configuration.nix` to read:
 
 Only **two** edits are needed — the keyboard modules, `fstrim`, and the boot-menu timeout were
@@ -377,23 +371,71 @@ Leave `fileSystems."/boot"` on UUID `FE43-9BB0` — the ESP is not encrypted.
 > `ca0e7cbb-…` ext4 UUID. That inner UUID still exists but is unreachable until the container
 > is unlocked. Getting these backwards is the most common way to land in an emergency shell.
 
-### Rebuild
+### Rebuild — first assemble a real root at `/mnt`
+
+**This host is impermanent, so `/persist` mounted at `/mnt` is not a NixOS root.** Step 4 left
+the container mounted at `/mnt`, which gives you `/mnt/nix`, `/mnt/home`, `/mnt/var` — but no
+`/mnt/etc/NIXOS`, the marker `nixos-enter` checks for. Running it against that fails with:
+
+```
+/mnt is not a NixOS installation
+```
+
+On a real boot, `/` is tmpfs and everything else binds in from `/persist`. Reproduce that
+layout by hand. First verify the persist tree matches what is assumed below:
 
 ```bash
-nixos-enter --root /mnt
-# inside the chroot:
-cd /home/alec/Projects/flake
-nixos-rebuild boot --flake .#alecslaptop
-exit
+ls /mnt          # expect: nix  home  passwords  var  swapfile ...
+```
+
+Then unmount and rebuild the root properly:
+
+```bash
+umount /mnt
+
+mount -t tmpfs -o mode=755 none /mnt               # the tmpfs root
+mkdir -p /mnt/persist /mnt/nix /mnt/boot /mnt/etc /mnt/var/lib /mnt/home
+mount /dev/mapper/cryptpersist /mnt/persist
+mount --bind /mnt/persist/nix /mnt/nix             # the store
+mount --bind /mnt/persist/var/lib /mnt/var/lib     # sbctl signing keys
+mount --bind /mnt/persist/home /mnt/home           # the flake repo
+mount /dev/nvme0n1p1 /mnt/boot                     # ESP
+touch /mnt/etc/NIXOS                               # the marker nixos-enter wants
+```
+
+Now the rebuild works:
+
+```bash
+nixos-enter --root /mnt -c 'cd /home/alec/Projects/flake && nixos-rebuild boot --flake .#alecslaptop; echo EXIT=$?'
 ```
 
 `boot`, not `switch` — you are in a chroot and only the bootloader and initrd need updating.
 The new initrd is what knows to ask for the passphrase.
 
-> **Lanzaboote note:** this re-signs the UKIs using `pkiBundle = /var/lib/sbctl`, which is
-> under the now-mounted `/persist`. If the rebuild complains it cannot find the keys, confirm
-> `ls /mnt/var/lib/sbctl/keys` shows `PK`, `KEK`, `db` — the `nixos-enter` chroot sees them at
-> `/var/lib/sbctl`.
+Confirm `EXIT=0`, and that a fresh UKI was actually written:
+
+```bash
+ls -la /mnt/boot/EFI/Linux/     # timestamps should be from just now
+```
+
+> **Expected, harmless errors.** `nixos-enter` runs the full activation script before your
+> command, and impermanence's `persist-files` snippet tries to symlink files like
+> `/persist/home/alec/.claude.json` into `/home/alec/`. Since you bind-mounted `/persist/home`
+> straight onto `/mnt/home`, the real files are already at those paths, so it refuses to
+> clobber them and reports:
+>
+> ```
+> A file already exists at /home/alec/.claude.json
+> Activation script snippet 'persist-files' failed (1)
+> ```
+>
+> **Ignore it.** It is an artefact of the chroot's flattened layout; on a real boot `/home` is
+> tmpfs and the snippet succeeds. One failed snippet does not abort the rebuild — this is why
+> you check `EXIT=0` and the UKI timestamps rather than trusting the absence of errors.
+
+> **Lanzaboote note:** this re-signs the UKIs using `pkiBundle = /var/lib/sbctl`, which is why
+> `/persist/var/lib` must be bound in above. If the rebuild complains it cannot find the keys,
+> confirm `ls /mnt/var/lib/sbctl/keys` shows `PK`, `KEK`, `db`.
 
 ---
 
@@ -402,11 +444,23 @@ The new initrd is what knows to ask for the passphrase.
 Order matters — a dirty unmount of the container puts you back in `e2fsck`.
 
 ```bash
-umount -R /mnt
+umount -R /mnt              # unwinds tmpfs, binds, ESP and the container together
 cryptsetup close cryptpersist
 sync
 reboot
 ```
+
+Both commands must exit 0. If `umount -R` reports the target is busy, find the holder rather
+than forcing it:
+
+```bash
+fuser -vm /mnt
+umount -R /mnt
+```
+
+`cryptsetup close` is what flushes dm-crypt; if it refuses, something is still mounted. Do not
+force it — finish unmounting first. Rebooting without a clean close is exactly what lands you
+in `e2fsck` on the next boot.
 
 Remove the USB. You should get a **passphrase prompt in initrd** before the desktop loads.
 Note `password-echo=no` means **no asterisks appear as you type** — that is intentional, not
@@ -630,9 +684,10 @@ sudo systemd-cryptenroll --wipe-slot=tpm2 --tpm2-device=auto --tpm2-pcrs=7 /dev/
 
 **Passphrase prompt appears but the keyboard is dead.**
 The `includeDefaultModules = false` trap — `i8042`/`atkbd` missing from
-`initrd.availableKernelModules`. Boot the live USB, `cryptsetup open` + mount (Steps 4–5),
-`nixos-enter`, add the modules, `nixos-rebuild boot`. An **external USB keyboard** may work in
-the meantime if `usbhid` and `hid_generic` made it in.
+`initrd.availableKernelModules`. Boot the live USB, `cryptsetup open` + assemble the chroot
+root exactly as in Steps 4–5 (the tmpfs + bind-mount sequence, not a bare mount of
+`/persist`), `nixos-enter`, add the modules, `nixos-rebuild boot`. An **external USB keyboard**
+may work in the meantime if `usbhid` and `hid_generic` made it in.
 
 **No prompt at all / emergency shell.**
 Wrong UUID in `luks.devices`, or `x-initrd.mount` missing from `/persist`. Same recovery path.
@@ -694,11 +749,25 @@ blkid /dev/nvme0n1p5                          # copy the new crypto_LUKS UUID
 cryptsetup open /dev/nvme0n1p5 cryptpersist
 e2fsck -f /dev/mapper/cryptpersist
 resize2fs /dev/mapper/cryptpersist
-mount /dev/mapper/cryptpersist /mnt && mount /dev/nvme0n1p1 /mnt/boot
-# edit hosts/alecslaptop/hardware-configuration.nix (2 edits only):
+mount /dev/mapper/cryptpersist /mnt && ls /mnt      # sanity-check the persist tree
+# edit /mnt/home/alec/Projects/flake/hosts/alecslaptop/hardware-configuration.nix (2 edits only):
 #   uncomment luks.devices block + paste new crypto_LUKS UUID
 #   /persist device -> /dev/mapper/cryptpersist
-nixos-enter --root /mnt -c 'cd /home/alec/Projects/flake && nixos-rebuild boot --flake .#alecslaptop'
+
+# impermanence: build a REAL root, or nixos-enter says "/mnt is not a NixOS installation"
+umount /mnt
+mount -t tmpfs -o mode=755 none /mnt
+mkdir -p /mnt/persist /mnt/nix /mnt/boot /mnt/etc /mnt/var/lib /mnt/home
+mount /dev/mapper/cryptpersist /mnt/persist
+mount --bind /mnt/persist/nix /mnt/nix
+mount --bind /mnt/persist/var/lib /mnt/var/lib
+mount --bind /mnt/persist/home /mnt/home
+mount /dev/nvme0n1p1 /mnt/boot
+touch /mnt/etc/NIXOS
+
+nixos-enter --root /mnt -c 'cd /home/alec/Projects/flake && nixos-rebuild boot --flake .#alecslaptop; echo EXIT=$?'
+# 'persist-files failed (1)' is expected in the chroot - ignore it; check EXIT=0
+ls -la /mnt/boot/EFI/Linux/                         # fresh timestamps = new UKI signed
 umount -R /mnt && cryptsetup close cryptpersist && sync && reboot
 
 # ---- after ----
