@@ -283,6 +283,7 @@ cryptsetup reencrypt --encrypt \
   --cipher aes-xts-plain64 \
   --key-size 512 \
   --pbkdf argon2id \
+  --iter-time 500 \
   --sector-size 4096 \
   --resilience checksum \
   /dev/nvme0n1p5
@@ -294,6 +295,9 @@ Flags, matching the choices on [LUKS encryption](LUKS-encryption):
   LUKS2 header. Must equal the 32 MiB freed in Step 2.
 - `aes-xts-plain64` + `--key-size 512` — AES-256-XTS, AES-NI accelerated on this Ryzen.
 - `--pbkdf argon2id` — memory-hard KDF; resists GPU/ASIC brute force.
+- `--iter-time 500` — **the boot-speed lever.** See [Tuning](#tuning-measured-on-this-machine)
+  below: this cuts unlock from ~2.0 s to ~0.64 s. Do **not** also pass `--pbkdf-memory`;
+  cryptsetup auto-calibrates it to ~512 MB, which is what you want.
 - `--sector-size 4096` — one crypto op per 4 K instead of eight. Matches the ext4 block size
   exactly. Changing it later means another full reencrypt.
 - `--resilience checksum` — journals progress so an interrupted run resumes instead of dying.
@@ -473,18 +477,132 @@ services.fstrim.enable = true;
 
 ---
 
+## Tuning (measured on this machine)
+
+Every number here was benchmarked on this exact laptop — Ryzen 7 7735U, WD SN740 512 GB on
+PCIe 4.0 x4. Do not copy them to other hardware without re-measuring.
+
+### Does encryption cost throughput here? Essentially no.
+
+`cryptsetup benchmark` on this CPU:
+
+```
+       aes-xts        256b      4495.4 MiB/s      4449.1 MiB/s
+       aes-xts        512b      4156.1 MiB/s      4161.4 MiB/s
+```
+
+The 7735U has both `aes` (AES-NI) and **`vaes`** (vectorised AES over AVX2), so AES-XTS runs
+at ~4.2 GiB/s. The SN740 on PCIe 4.0 x4 peaks near 5000 MB/s sequential and realistically
+sustains ~4000–4300 MB/s. **Crypto and disk are within noise of each other.**
+
+Practical effect: perhaps 0–10% off large sequential reads, and effectively **zero** on the
+I/O you actually feel (app launches, Nix builds, random 4 K), because dm-crypt spreads work
+across all 8 cores while random I/O never saturates even one core's crypto throughput.
+
+> **Honest tradeoff on `--key-size 512`:** AES-256 is ~8% slower than AES-128 (4156 vs
+> 4495 MiB/s). Keep 256 anyway — 8% off a figure already above the SSD's ceiling is invisible,
+> while the security difference is real.
+
+### The real boot-speed lever: `--iter-time`
+
+argon2id's default calibration targets 2000 ms of KDF work **paid on every single boot**.
+Measured unlock times (`cryptsetup open --test-passphrase`, LUKS2/argon2id, this CPU):
+
+| Requested | Resulting parameters | **Unlock time** |
+| --- | --- | --- |
+| default (2000 ms) | 8 iterations, 1 GiB memory, 4 threads | **1995 ms** |
+| `--iter-time 500` | 4 iterations, ~512 MB memory, 4 threads | **635 ms** |
+| `--pbkdf-memory 512000 --iter-time 500` | 4 iterations, 510 MB | 634 ms |
+| `--pbkdf-memory 256000 --iter-time 500` | 8 iterations, 256 MB | 598 ms |
+
+**Use `--iter-time 500` and nothing else.** It saves ~1.36 s per boot. Note rows 2 and 3 are
+identical — cryptsetup already auto-calibrates memory to ~512 MB, so passing `--pbkdf-memory`
+explicitly gains nothing. Forcing memory down to 256 MB saves a further 36 ms while *halving*
+the memory-hardness that makes argon2id resistant to GPU cracking — a bad trade.
+
+The 1 GiB default is also worth avoiding for a second reason: it must be allocated inside
+initrd, before your swap or zram exist.
+
+> **Security note.** Dropping 2000 ms → 500 ms lowers brute-force cost ~4×. That is
+> irrelevant next to passphrase strength: a strong passphrase is already infeasible at either
+> setting, and a weak one falls at both. Spend the security budget on passphrase entropy, not
+> KDF time.
+
+### Changing KDF parameters later
+
+These are keyslot properties, **not** whole-disk ones — you can retune anytime without
+reencrypting:
+
+```bash
+sudo cryptsetup luksConvertKey --pbkdf argon2id --iter-time 500 /dev/nvme0n1p5
+sudo cryptsetup luksDump /dev/nvme0n1p5 | grep -A5 "Keyslots:"   # verify Time/Memory cost
+```
+
+### Initrd compression — leave it alone
+
+`hosts/alecslaptop/default.nix` sets `compressor = "zstd"` with
+`compressorArgs = [ "-19" "-T0" ]`. Measured on the live initrd (57.8 MiB compressed,
+116.4 MiB raw):
+
+| Level | Size | Compress (rebuild) | **Decompress (boot)** |
+| --- | --- | --- | --- |
+| 19 (current) | 57 MiB | 14.16 s | **0.10 s** |
+| 9 | 61 MiB | 0.61 s | 0.09 s |
+| 6 | 63 MiB | 0.32 s | 0.09 s |
+
+zstd decompression speed is nearly level-independent, so **level 19 costs ~10 ms at boot and
+saves 4–6 MiB of ESP**. On a 260 MiB ESP holding two generations of signed UKIs, that space
+matters more than 13 s of rebuild time. **Keep `-19`.**
+
+> The initrd is ~58 MiB largely because `includeDefaultModules = false` is paired with amdgpu
+> firmware. Adding LUKS modules grows it only a few hundred KiB.
+
+### Where the boot time actually goes
+
+After this guide, added boot cost is roughly:
+
+- **~0.64 s** argon2id KDF (was ~2.0 s before tuning)
+- **~0.1 s** initrd decompression (unchanged by encryption)
+- **~0** filesystem I/O — dm-crypt is faster than the SSD
+
+Everything else is you typing the passphrase — which is exactly what TPM2 unlock removes.
+
+### Settings already correct — do not change
+
+Verified on the live system:
+
+```
+scheduler:       [none]            # correct for NVMe
+scaling_driver:  amd-pstate-epp    # modern EPP driver, active
+EPP:             performance
+rotational:      0
+```
+
+`allowDiscards` + `services.fstrim.enable = true` keep the SSD fast as it fills.
+`bypassWorkqueues` removes dm-crypt's spinning-disk queueing path — on NVMe this matters more
+than the cipher choice.
+
+> **`allowDiscards` caveat:** TRIM passthrough leaks *which blocks are in use* (not their
+> contents) to anyone reading the raw disk. Standard laptop tradeoff; without it the SSD
+> degrades as it fills. Keep it.
+
+---
+
 ## Optional — TPM2 auto-unlock
 
-The firmware reports `TPM2 Support: yes`, so the TPM can release the key and skip the
-passphrase at boot.
+**This is the single biggest boot-speed win available** — it removes both the ~0.64 s KDF and
+all of your typing time. The firmware reports `TPM2 Support: yes`, `Measured UKI: yes`.
 
 > **Do this only after Secure Boot is actually enabled** ([Secure Boot](Secure-Boot)). PCR 7
 > measures Secure Boot state: sealing while it is off means the seal breaks the moment you
 > turn it on, and binding to an unverified boot chain provides little real protection.
 
-```bash
-sudo systemd-cryptenroll --tpm2-device=auto --tpm2-pcrs=7 /dev/nvme0n1p5
-```
+Order of operations, given you are pairing this with Secure Boot:
+
+1. Finish this guide, boot with a passphrase, confirm Windows still boots.
+2. Follow [Secure Boot](Secure-Boot) — enroll keys with `--microsoft`, enable in firmware.
+3. Confirm `bootctl status` shows `Secure Boot: enabled (user)`.
+4. **Only then** enroll the TPM below.
 
 Initrd needs systemd to talk to the TPM:
 
@@ -492,16 +610,58 @@ Initrd needs systemd to talk to the TPM:
 boot.initrd.systemd.enable = true;
 ```
 
-> On this host that interacts with `includeDefaultModules = false` and the custom initrd
-> settings. Rebuild with `nixos-rebuild boot`, reboot, and keep the live USB handy the first
-> time.
+> On this host this interacts with `includeDefaultModules = false` and the custom initrd
+> settings. Rebuild with `nixos-rebuild boot`, reboot, and **keep the live USB handy** the
+> first time — systemd-initrd is a meaningfully different early boot path.
 
-**Keep your passphrase.** It stays in a separate keyslot and is your way back in after any
-firmware update, BIOS reset, or Secure Boot change invalidates the PCR 7 seal.
+Then enroll:
 
 ```bash
-sudo cryptsetup luksDump /dev/nvme0n1p5 | grep -A2 Keyslots
+sudo systemd-cryptenroll --tpm2-device=auto --tpm2-pcrs=7 /dev/nvme0n1p5
 ```
+
+### Which PCRs to bind
+
+**Use PCR 7 alone.** It measures Secure Boot state and the enrolled keys — which, with
+lanzaboote signing every UKI, already means only *your* signed kernel can boot.
+
+Tempting additions and why to skip them here:
+
+- **PCR 7 + 11** — PCR 11 measures the UKI itself. Strictly tighter, but lanzaboote produces
+  a new UKI on **every `nixos-rebuild`**, so the seal breaks on each rebuild unless you use
+  `systemd-pcrlock` or signed PCR policies. Not worth the friction on a machine you rebuild
+  often.
+- **PCR 0 / 2** — firmware measurements. **A BIOS update silently breaks unlock.** On an
+  Insyde consumer BIOS that updates via `fwupd`, this will bite you.
+
+PCR 7 alone is the right balance: it still fails closed if someone disables Secure Boot or
+enrolls their own keys to boot a tampered kernel.
+
+### Keep your passphrase
+
+It stays in a separate keyslot and is your way back in after any firmware update, BIOS reset,
+or Secure Boot change invalidates the PCR 7 seal. Verify both keyslots exist:
+
+```bash
+sudo cryptsetup luksDump /dev/nvme0n1p5 | grep -A5 "Keyslots:"   # expect slot 0 (passphrase) + 1 (tpm2)
+sudo systemd-cryptenroll --tpm2-device=list
+```
+
+If the TPM seal ever breaks, boot reverts to prompting for the passphrase — not a lockout.
+Re-enroll afterwards with `--wipe-slot=tpm2`:
+
+```bash
+sudo systemd-cryptenroll --wipe-slot=tpm2 --tpm2-device=auto --tpm2-pcrs=7 /dev/nvme0n1p5
+```
+
+> **Threat-model note.** TPM2 auto-unlock means the disk decrypts for anyone who powers on the
+> laptop — it protects a *powered-off, stolen* machine, not one taken while running or
+> suspended. If you want protection against someone who has the laptop and can boot it, keep
+> the passphrase, or add `--tpm2-with-pin=yes` for a short PIN on top of the TPM seal:
+>
+> ```bash
+> sudo systemd-cryptenroll --tpm2-device=auto --tpm2-pcrs=7 --tpm2-with-pin=yes /dev/nvme0n1p5
+> ```
 
 ---
 
@@ -564,7 +724,7 @@ umount -R /mnt 2>/dev/null; swapoff -a
 e2fsck -f /dev/nvme0n1p5
 resize2fs /dev/nvme0n1p5 77726033             # 77734225 - 8192 blocks (= 32 MiB)
 cryptsetup reencrypt --encrypt --reduce-device-size 32M --type luks2 \
-  --cipher aes-xts-plain64 --key-size 512 --pbkdf argon2id \
+  --cipher aes-xts-plain64 --key-size 512 --pbkdf argon2id --iter-time 500 \
   --sector-size 4096 --resilience checksum /dev/nvme0n1p5
 blkid /dev/nvme0n1p5                          # copy the new crypto_LUKS UUID
 cryptsetup open /dev/nvme0n1p5 cryptpersist
@@ -577,5 +737,23 @@ nixos-enter --root /mnt -c 'cd /home/alec/Projects/flake && nixos-rebuild boot -
 umount -R /mnt && cryptsetup close cryptpersist && sync && reboot
 
 # ---- after ----
-# verify Linux, THEN verify Windows boots, THEN optionally Secure Boot + TPM2
+# 1. verify Linux boots + unlocks
+# 2. verify WINDOWS boots (hold space at boot, or F9)
+# 3. Secure Boot: see the Secure Boot page (enroll WITH --microsoft)
+# 4. only then TPM2:
+#      boot.initrd.systemd.enable = true;  -> nixos-rebuild boot -> reboot
+#      sudo systemd-cryptenroll --tpm2-device=auto --tpm2-pcrs=7 /dev/nvme0n1p5
 ```
+
+---
+
+## Expected boot cost
+
+| Stage | Passphrase | + TPM2 (PCR 7) |
+| --- | --- | --- |
+| argon2id KDF | ~0.64 s | 0 |
+| Typing the passphrase | you | 0 |
+| initrd decompression | ~0.10 s | ~0.10 s |
+| Filesystem I/O overhead | ~0 (dm-crypt outruns the SSD) | ~0 |
+
+Untuned argon2id would add ~2.0 s instead of ~0.64 s — that is what `--iter-time 500` buys.
