@@ -55,81 +55,66 @@ enormous margin.
 
 ---
 
-## `alecslaptop` quirks that will break this if ignored
+## Before you start — config prep (already applied)
 
-These are the reasons this page exists instead of a generic guide. Read them.
+The flake has been prepared for this already. Both changes are committed and **safe to
+`nixos-rebuild switch` right now, before any encryption** — they change nothing about how the
+machine currently boots.
 
-### 1. `includeDefaultModules = false` — the one that bricks the machine
-
-`hosts/alecslaptop/default.nix` sets:
-
-```nix
-initrd = {
-  kernelModules = [ "amdgpu" ];
-  includeDefaultModules = false;   # <-- initrd gets ONLY what is listed explicitly
-  compressor = "zstd";
-  compressorArgs = [ "-19" "-T0" ];
-};
-```
-
-Normally NixOS stuffs a default set of modules (including USB/PS2 HID) into the initrd.
-**This host has that disabled.** The current `initrd.availableKernelModules` is only
-`[ "nvme" "xhci_pci" "usbhid" ]` — enough to find the disk today, but with no LUKS prompt
-there has never been a reason for the keyboard to work in initrd.
-
-Add a passphrase prompt without fixing this and you get an **unbootable laptop**: the prompt
-appears and the keyboard does nothing. Step 5 adds `hid_generic`, `i8042`, and `atkbd`.
-`atkbd`/`i8042` cover the **built-in laptop keyboard** (PS/2), `usbhid`+`hid_generic` cover
-external USB keyboards. You need both — do not assume the internal keyboard is USB.
-
-### 2. Lanzaboote is already enabled — Secure Boot is already in the chain
-
-`modules/desktop.nix` (imported by this host) already sets:
+`hosts/alecslaptop/hardware-configuration.nix`:
 
 ```nix
-loader.systemd-boot.enable = lib.mkForce false;   # lanzaboote replaces systemd-boot
-lanzaboote = { enable = true; pkiBundle = "/var/lib/sbctl"; configurationLimit = 2; };
+# includeDefaultModules = false in default.nix, so every boot module is listed here.
+# i8042 + atkbd = built-in keyboard, usbhid + hid_generic = external. Needed for LUKS prompt.
+boot.initrd.availableKernelModules = [ "nvme" "xhci_pci" "usbhid" "hid_generic" "i8042" "atkbd" ];
 ```
 
-Consequences:
+`hosts/alecslaptop/default.nix`:
 
-- The bootloader is **lanzaboote**, not plain systemd-boot. Rebuilds produce signed UKIs in
-  `/boot/EFI/Linux/`.
-- `pkiBundle = "/var/lib/sbctl"` lives on `/persist` — i.e. **inside the partition you are
-  encrypting**. That is fine (it is only read at rebuild time, not at boot), but it means a
-  chroot rebuild needs `/persist` mounted, which Step 5 does.
-- Firmware currently reports `Secure Boot: disabled (setup)`. Encryption does not require
-  Secure Boot, and this page does not enable it. See [Secure Boot](Secure-Boot) for that,
-  including the mandatory `--microsoft` enrollment for Windows.
+```nix
+loader.timeout = lib.mkOverride 40 5;   # show menu to pick Windows
+services.fstrim.enable = true;          # pairs with LUKS allowDiscards
+```
 
-### 3. `/boot` is 260 MiB and root-only
+**Rebuild and reboot once before starting**, to confirm the machine still boots normally with
+the new initrd. That isolates any problem with these changes from the encryption itself.
 
-`ls /boot` as a normal user gives `Permission denied` (`fmask=0137,dmask=0027`) — use `sudo`.
-It was 72% full at last check with `configurationLimit = 2`.
+> **Why the keyboard modules matter most.** This host sets
+> `boot.initrd.includeDefaultModules = false`, so the initrd contains *only* explicitly listed
+> modules. Before this change the list was `[ "nvme" "xhci_pci" "usbhid" ]` — enough to find
+> the disk, but the built-in keyboard is PS/2 (`i8042`/`atkbd`), not USB. Adding a passphrase
+> prompt without those modules gives an **unbootable laptop**: the prompt appears and accepts
+> no input.
 
-Encryption **does not add anything to the ESP** (the initrd grows by a few hundred KiB of
-crypto modules at most), so this is not a blocker. But if a rebuild ever fails with
-`No space left on device`, run `sudo nix-collect-garbage -d` and rebuild — do **not** reboot
-with a half-written ESP.
+### Still to do manually (Step 5) — needs a UUID that does not exist yet
 
-### 4. The swapfile is inside the partition being encrypted
+The `boot.initrd.luks.devices."cryptpersist"` block and switching `/persist` to
+`/dev/mapper/cryptpersist` **cannot** be applied in advance: they reference the
+`crypto_LUKS` UUID that `cryptsetup reencrypt` generates in Step 3. Adding them now would
+make the next boot search for a device that does not exist.
 
-`swapDevices = [{ device = "/persist/swapfile"; size = 18 * 1024; }]` — an 18 GiB file on
-`/persist`. After encryption it is encrypted too, which is a **security win** (swap can hold
-anything from RAM). No config change needed: it is activated after `/persist` unlocks.
+A commented-out template sits in `hardware-configuration.nix` ready to fill in.
 
-Hibernation is **not** configured on this host (no `resume` parameter anywhere), so there is
-no resume-device problem. Do not add hibernation without revisiting this.
+### Things already true on this host (context, no action needed)
 
-### 5. Impermanence — `/persist` is the entire machine
-
-`/` is tmpfs and `/nix` binds to `/persist/nix`. Nothing outside `/persist` survives a reboot.
-So:
-
-- A failed shrink loses **everything**, not just some files. The backup is not optional.
-- `/persist` needs `x-initrd.mount` once encrypted, because `/nix` depends on it and must be
-  available in initrd. The current config lacks this — it works today only because the device
-  is unencrypted and mounted early.
+- **Lanzaboote is already the bootloader** (`modules/desktop.nix`), producing signed UKIs in
+  `/boot/EFI/Linux/`. Its `pkiBundle = "/var/lib/sbctl"` lives on `/persist`, so the chroot
+  rebuild in Step 5 needs `/persist` mounted — which it does. Firmware currently reports
+  `Secure Boot: disabled (setup)`; enabling it is [Secure Boot](Secure-Boot).
+- **`tpm-crb` and `tpm-tis` are already in the initrd**, so the optional TPM2 unlock later
+  needs no module changes.
+- **`/persist` already gets `x-initrd.mount`** automatically from the impermanence module —
+  no need to add it by hand.
+- **The 18 GiB swapfile lives on `/persist`**, so it gets encrypted too — a security win, as
+  swap can hold anything from RAM. No config change needed. Hibernation is not configured
+  (no `resume` parameter), so there is no resume-device problem; do not add hibernation
+  without revisiting this.
+- **Impermanence means `/persist` is the entire machine** — `/` is tmpfs and `/nix` binds into
+  it. A failed shrink loses everything, which is why the backup in Step 0 is not optional.
+- **`/boot` is 260 MiB and root-only** (`ls /boot` needs `sudo`), ~72% full at
+  `configurationLimit = 2`. Encryption adds only a few hundred KiB of crypto modules. If a
+  rebuild ever fails with `No space left on device`, run `sudo nix-collect-garbage -d` and
+  rebuild — do **not** reboot with a half-written ESP.
 
 ---
 
@@ -361,60 +346,36 @@ mount /dev/nvme0n1p1 /mnt/boot
 
 Edit `/mnt/home/alec/Projects/flake/hosts/alecslaptop/hardware-configuration.nix` to read:
 
-```nix
-{
-  boot = {
-    # includeDefaultModules = false is set in default.nix, so EVERY module needed at
-    # boot must be listed here. i8042+atkbd = built-in laptop keyboard (PS/2),
-    # usbhid+hid_generic = external USB keyboard. Without these the LUKS prompt
-    # appears but accepts no input.
-    initrd.availableKernelModules = [
-      "nvme" "xhci_pci" "usbhid" "hid_generic" "i8042" "atkbd"
-    ];
-    kernelModules = [ "kvm-amd" ];
+Only **two** edits are needed — the keyboard modules, `fstrim`, and the boot-menu timeout were
+already applied before you started.
 
-    initrd.luks.devices."cryptpersist" = {
-      device = "/dev/disk/by-uuid/PASTE-THE-CRYPTO_LUKS-UUID-FROM-STEP-3";
-      allowDiscards = true;     # TRIM passthrough to the SSD
-      bypassWorkqueues = true;  # lower dm-crypt latency on NVMe
-      crypttabExtraOpts = [ "password-echo=no" ];
-    };
-  };
-
-  fileSystems."/persist" = {
-    device = "/dev/mapper/cryptpersist";   # was /dev/disk/by-uuid/ca0e7cbb-...
-    fsType = "ext4";
-    neededForBoot = true;
-    options = [ "noatime" "x-initrd.mount" ];   # x-initrd.mount: /nix binds to this
-  };
-
-  fileSystems."/boot" = {
-    device = "/dev/disk/by-uuid/FE43-9BB0";   # unchanged
-    fsType = "vfat";
-    options = [ "fmask=0137" "dmask=0027" ];
-  };
-
-  nixpkgs.hostPlatform = "x86_64-linux";
-  hardware = {
-    enableRedistributableFirmware = true;
-    cpu.amd.updateMicrocode = true;
-  };
-}
-```
-
-Three changes from the current file: the **keyboard modules**, the **`luks.devices` block**,
-and `/persist` pointing at `/dev/mapper/cryptpersist` with `x-initrd.mount`.
-
-### Make the Windows entry reachable
-
-`hosts/common.nix` sets `boot.loader.timeout = lib.mkForce 0`, hiding the boot menu — you hold
-**space** at boot to reveal it. Lanzaboote's systemd-boot stub auto-detects Windows Boot
-Manager, so Windows is listed, but only once the menu is visible. If you would rather not rely
-on holding space, add to `hosts/alecslaptop/default.nix`:
+**1. Uncomment the `luks.devices` block** and paste in the UUID from Step 3:
 
 ```nix
-boot.loader.timeout = lib.mkForce 5;
+boot.initrd.luks.devices."cryptpersist" = {
+  device = "/dev/disk/by-uuid/PASTE-THE-CRYPTO_LUKS-UUID-FROM-STEP-3";
+  allowDiscards = true;     # TRIM passthrough to the SSD
+  bypassWorkqueues = true;  # lower dm-crypt latency on NVMe
+  crypttabExtraOpts = [ "password-echo=no" ];
+};
 ```
+
+**2. Point `/persist` at the mapper device:**
+
+```nix
+fileSystems."/persist" = {
+  device = "/dev/mapper/cryptpersist";   # was /dev/disk/by-uuid/ca0e7cbb-...
+  fsType = "ext4";
+  neededForBoot = true;
+  options = [ "noatime" ];               # x-initrd.mount comes from impermanence
+};
+```
+
+Leave `fileSystems."/boot"` on UUID `FE43-9BB0` — the ESP is not encrypted.
+
+> Double-check the UUID is the **outer `crypto_LUKS`** one from `blkid` in Step 3, not the old
+> `ca0e7cbb-…` ext4 UUID. That inner UUID still exists but is unreachable until the container
+> is unlocked. Getting these backwards is the most common way to land in an emergency shell.
 
 ### Rebuild
 
@@ -713,6 +674,9 @@ sudo dd if=/mnt/backup/nvme0n1-full.img of=/dev/nvme0n1 bs=64M status=progress c
 
 ```bash
 # ---- on the running system ----
+# config prep is already applied - rebuild + reboot ONCE to confirm it boots clean
+sudo nixos-rebuild switch --flake .#alecslaptop && reboot
+
 sudo sfdisk --dump /dev/nvme0n1 > /mnt/backup/nvme0n1-gpt.txt
 sudo dd if=/dev/nvme0n1 of=/mnt/backup/nvme0n1-full.img bs=64M status=progress conv=fsync
 # disable Windows Fast Startup; save BitLocker recovery key
@@ -731,8 +695,9 @@ cryptsetup open /dev/nvme0n1p5 cryptpersist
 e2fsck -f /dev/mapper/cryptpersist
 resize2fs /dev/mapper/cryptpersist
 mount /dev/mapper/cryptpersist /mnt && mount /dev/nvme0n1p1 /mnt/boot
-# edit hosts/alecslaptop/hardware-configuration.nix:
-#   new UUID | /dev/mapper/cryptpersist | x-initrd.mount | i8042 atkbd hid_generic
+# edit hosts/alecslaptop/hardware-configuration.nix (2 edits only):
+#   uncomment luks.devices block + paste new crypto_LUKS UUID
+#   /persist device -> /dev/mapper/cryptpersist
 nixos-enter --root /mnt -c 'cd /home/alec/Projects/flake && nixos-rebuild boot --flake .#alecslaptop'
 umount -R /mnt && cryptsetup close cryptpersist && sync && reboot
 
