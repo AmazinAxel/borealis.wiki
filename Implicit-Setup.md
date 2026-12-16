@@ -32,7 +32,7 @@ mkpasswd -m yescrypt | sudo tee /run/media/alec/NIXOS_SD/passwords/alec
 sudo chown 0:0 /run/media/alec/NIXOS_SD/passwords/alec
 sudo chmod 600 /run/media/alec/NIXOS_SD/passwords/alec
 
-# add Airnow token and other keys!
+# add webserver tokens (AIRQUALITY_TOKEN, BOOKSYNC_TOKEN) and other keys!
 sudo cp -a <old>/etc/homelab /run/media/alec/NIXOS_SD/etc/
 sudo cp -a <old>/home/alec/GithubToken /run/media/alec/NIXOS_SD/home/alec/
 sudo chown -R 1000:100 /run/media/alec/NIXOS_SD/home/alec

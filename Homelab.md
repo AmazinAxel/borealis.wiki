@@ -49,11 +49,11 @@ The homelab regularly pulls all Github repositories (even private ones) to the U
 
 ## Air quality monitoring
 
-If you've seen the image above with my ESP32 devboard and my Nova SDS011 PM sensor, now you know why. The homelab acts as a webserver to both accept, store, and display readings from the government and from my sensor. 
+If you've seen the image above with my ESP32 devboard and my Nova SDS011 PM sensor, now you know why. The homelab acts as a webserver to accept and store readings from my sensor. 
 
 Here in Washington state, we're very prone to wildfires. Our smoke seasons have become predictably bad, resulting in poor air quality throughout the late summer/early fall months. My goal is to understand and document these changes in outdoor air health so we can stay safe during hazard periods.
 
-First, the ESP32 is flashed with a custom firmware which accepts readings from the SDS011. It sends these readings periodically to the homelab through a simple HTTP POST request. The homelab accepts this data and timestamps the data in a sqlite database on the USB drive. When a user visits the webserver, it reads from both the sqlite database (either from the past day or few weeks) and from AirNow.gov through an API key stored on the homelab. You can use this data to know when its safe to go outside and can confirm if your readings are accurate. 
+First, the ESP32 is flashed with a custom firmware which accepts readings from the SDS011. It sends these readings periodically to the homelab through a simple HTTP POST request. The homelab accepts this data and timestamps the data in a sqlite database on the USB drive. Clients such as the firescreen e-ink display fetch the past day or week of readings as JSON (`/getdata`, `/getdataFrom7Days`) and compare them against AirNow.gov themselves; the homelab holds no AirNow key. 
 
 <img src="https://github.com/user-attachments/assets/e3e3cfe8-ef58-4703-b4f6-995887e51def" />
 
